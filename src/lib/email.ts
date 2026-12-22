@@ -40,7 +40,7 @@ function itemsText(order: OrderWithItems) {
 }
 
 function wrap(body: string) {
-  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#111;max-width:520px">
+  return `<div style="font-family:Inter,Arial,Helvetica,sans-serif;color:#111;max-width:520px">
 <p style="font-weight:700;letter-spacing:.04em">${escapeHtml(site.name.toUpperCase())}</p>${body}
 <p style="color:#555;font-size:12px;margin-top:24px">${escapeHtml(site.name)} · ${escapeHtml(site.domain)}</p></div>`;
 }

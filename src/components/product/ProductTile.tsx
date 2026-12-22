@@ -49,7 +49,7 @@ export function ProductTile({ product, priority = false, comingSoon = false }: {
   return (
     <Link
       href={`/p/${product.slug}`}
-      className="group flex flex-col border border-line bg-white font-card text-ink [container-type:inline-size]"
+      className="group flex flex-col border border-line bg-white text-ink [container-type:inline-size]"
     >
       <div className="relative aspect-[1400/1532] overflow-hidden bg-page">
         {front && (
@@ -75,11 +75,11 @@ export function ProductTile({ product, priority = false, comingSoon = false }: {
         )}
       </div>
       <div className="flex flex-1 flex-col px-[8.5cqw] pb-[8cqw] pt-[7cqw]">
-        <h2 className="text-[clamp(22px,8cqw,48px)] font-semibold leading-[1.12] tracking-[-0.01em] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[0.15em]">
+        <h2 className="text-[clamp(22px,8cqw,48px)] font-semibold leading-[1.12] tracking-[-0.02em] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[0.15em]">
           {product.name}
         </h2>
         {product.nameNative && (
-          <p lang="te" className="mt-[1cqw] font-telugu text-[clamp(14px,4.5cqw,24px)] font-medium">
+          <p lang="te" className="mt-[1cqw] text-[clamp(14px,4.5cqw,24px)] font-medium">
             {product.nameNative}
           </p>
         )}
@@ -112,7 +112,7 @@ export function ProductTile({ product, priority = false, comingSoon = false }: {
 /** A card-shaped note at the end of the list. */
 export function FillerTile({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`flex min-h-56 flex-col justify-end border border-line p-6 font-card lg:p-9 ${className}`}>
+    <div className={`flex min-h-56 flex-col justify-end border border-line p-6 lg:p-9 ${className}`}>
       {children}
     </div>
   );

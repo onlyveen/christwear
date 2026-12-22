@@ -40,7 +40,7 @@ async function StockTable() {
           {stock.map((r) => {
             return (
               <tr key={r.sku} className="border-b border-line last:border-0">
-                <td className="px-3 py-2 font-mono text-[12px]">{r.sku}</td>
+                <td className="px-3 py-2 tabular-nums text-[12px]">{r.sku}</td>
                 <td className="px-3 py-2">{names.get(r.productId) ?? r.productId}</td>
                 <td className="px-3 py-2">{r.size}</td>
                 <td className={`px-3 py-2 tabular-nums ${r.onHand < 0 ? "text-danger" : ""}`}>{r.onHand}</td>

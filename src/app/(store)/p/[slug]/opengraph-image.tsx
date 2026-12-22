@@ -29,6 +29,23 @@ async function imageDataUri(src: string): Promise<string | null> {
   return `data:${mime};base64,${file.toString("base64")}`;
 }
 
+/** Inter for the preview. The rupee sign is in the latin-ext file, so both are needed. */
+async function interFonts() {
+  const dir = join(process.cwd(), "src/assets/fonts");
+  const [latin400, latin700, ext400, ext700] = await Promise.all([
+    readFile(join(dir, "inter-latin-400-normal.woff")),
+    readFile(join(dir, "inter-latin-700-normal.woff")),
+    readFile(join(dir, "inter-latin-ext-400-normal.woff")),
+    readFile(join(dir, "inter-latin-ext-700-normal.woff")),
+  ]);
+  return [
+    { name: "Inter", data: latin400, weight: 400 as const },
+    { name: "Inter", data: latin700, weight: 700 as const },
+    { name: "Inter Ext", data: ext400, weight: 400 as const },
+    { name: "Inter Ext", data: ext700, weight: 700 as const },
+  ];
+}
+
 /** WhatsApp / Instagram link preview: product on the site grey with code, name and price. */
 export default async function OgImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -38,7 +55,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#e4e4e4", color: "#111", padding: 56 }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#e4e4e4", color: "#111", padding: 56, fontFamily: "Inter, Inter Ext" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
           <div style={{ fontSize: 26, letterSpacing: 2 }}>{product?.code ?? ""}</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -56,6 +73,6 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
         )}
       </div>
     ),
-    size,
+    { ...size, fonts: await interFonts() },
   );
 }

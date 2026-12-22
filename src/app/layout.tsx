@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "@fontsource-variable/inter";
-import "@fontsource/barlow-condensed/600.css";
-import "@fontsource/poppins/400.css";
-import "@fontsource/poppins/600.css";
-import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/noto-sans-telugu/500.css";
 import "@fontsource/noto-sans-telugu/700.css";
 import "./globals.css";

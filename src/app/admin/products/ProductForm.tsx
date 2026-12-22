@@ -30,7 +30,7 @@ export function ProductForm({ product, nextPosition = 1 }: { product?: Product; 
             <input name="name" className="field" required maxLength={60} defaultValue={p?.name ?? ""} />
           </Field>
           <Field label="Name in another language (optional)" hint="Shown under the name. Leave empty for now.">
-            <input name="nameNative" lang="te" className="field font-telugu" maxLength={40} defaultValue={p?.nameNative ?? ""} />
+            <input name="nameNative" lang="te" className="field" maxLength={40} defaultValue={p?.nameNative ?? ""} />
           </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Price ₹">

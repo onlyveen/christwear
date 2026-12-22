@@ -33,7 +33,7 @@ async function ProductList() {
                 <span className="text-[11px] text-muted">{p.code}</span>
                 <span className="font-bold uppercase tracking-wide">{p.name}</span>
                 {p.nameNative && (
-                  <span lang="te" className="font-telugu">
+                  <span lang="te">
                     {p.nameNative}
                   </span>
                 )}

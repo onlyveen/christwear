@@ -12,10 +12,8 @@
   --color-warn: #8a4b00;
   --color-danger: #b00020;
 
+  /* Inter everywhere. It has no Telugu letters, so Noto Sans Telugu fills in only those. */
   --font-sans: "Inter Variable", "Noto Sans Telugu", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Barlow Condensed", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-telugu: "Noto Sans Telugu", "Inter Variable", sans-serif;
-  --font-card: "Poppins", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -47,9 +45,8 @@
     text-transform: uppercase;
   }
   .wordmark {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
   }
   .vertical {

@@ -47,11 +47,11 @@ The reference screenshot is **layout inspiration only**. Use our own name, copy,
 - **Text:** near-black `#111111`. Muted text (prices, labels) must stay at a contrast of **4.5:1 or more** on the tile grey, so use roughly `#5F5F5F`, not a light grey.
 - **Accent:** one brand colour (`brand.accent`, still to be decided), used only for the social block and key CTAs.
 - **Type:**
-  - Wordmark: a condensed bold grotesk.
-  - UI: Inter or similar.
+  - Wordmark and headline: Inter, extra bold, uppercase.
+  - Everything else: Inter.
   - Labels: 11–12px uppercase with slight letter-spacing.
   - Product names: uppercase, bold, small.
-  - Load **Noto Sans Telugu** (via `next/font`) for any Telugu text on the site.
+  - Inter has no Telugu letters, so **Noto Sans Telugu** is the fallback for Telugu text only.
 - No rounded "card" look, shadows or gradients.
 
 ### Shell (desktop ≥1024px)

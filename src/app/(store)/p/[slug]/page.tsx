@@ -92,7 +92,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
           <p className="text-[11px] tracking-wide text-muted">{product.code}</p>
           <h1 className="mt-2 text-[20px] font-bold uppercase leading-tight tracking-wide">{product.name}</h1>
           {product.nameNative && (
-            <p lang="te" className="mt-1 font-telugu text-[18px] font-medium">
+            <p lang="te" className="mt-1 text-[18px] font-medium">
               {product.nameNative}
             </p>
           )}
