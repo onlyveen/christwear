@@ -27,7 +27,10 @@ const schema = z.object({
   RAZORPAY_WEBHOOK_SECRET: z.string().min(16).optional(),
   ADMIN_PASSWORD_HASH: z
     .string()
-    .startsWith("scrypt:", "Expected the output of `npm run admin:hash` (starts with scrypt:)")
+    .regex(
+      /^scrypt:\d+:\d+:\d+:[A-Za-z0-9_-]{16,}:[A-Za-z0-9_-]{40,}$/,
+      "Expected only the scrypt:… line from `npm run admin:hash` (about 126 characters, nothing before or after it)",
+    )
     .optional(),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().optional(),
