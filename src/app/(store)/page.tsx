@@ -30,11 +30,18 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section aria-label="Products" className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-5 lg:grid-cols-3 lg:gap-6 lg:p-10">
+      <section aria-label="Products" className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-5 lg:grid-cols-3 lg:gap-6 lg:p-10 xl:grid-cols-4">
         {products.map((p, i) => (
-          <ProductTile key={p.id} product={p} priority={i < 3} comingSoon={comingSoon} />
+          <ProductTile key={p.id} product={p} priority={i < 4} comingSoon={comingSoon} />
         ))}
-        <FillerTile>
+        {/* Only where it fills a gap in the last row; never alone on a row (except on phones, as an end note). */}
+        <FillerTile
+          className={[
+            products.length % 2 ? "sm:flex" : "sm:hidden",
+            products.length % 3 ? "lg:flex" : "lg:hidden",
+            products.length % 4 ? "xl:flex" : "xl:hidden",
+          ].join(" ")}
+        >
           <p className="text-[13px] text-muted">Next drop</p>
           <p className="mt-2 max-w-[18ch] text-[22px] font-semibold leading-tight">New designs every month.</p>
           <p className="mt-4 text-[13px]">

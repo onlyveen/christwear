@@ -59,7 +59,7 @@ export function ProductTile({ product, priority = false, comingSoon = false }: {
             fill
             priority={priority}
             unoptimized={isSvg(front.src)}
-            sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw"
+            sizes="(min-width:1280px) 22vw, (min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw"
             className={`object-cover transition-opacity duration-300 ${back ? "group-hover:opacity-0" : ""}`}
           />
         )}
@@ -69,7 +69,7 @@ export function ProductTile({ product, priority = false, comingSoon = false }: {
             alt=""
             fill
             unoptimized={isSvg(back.src)}
-            sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw"
+            sizes="(min-width:1280px) 22vw, (min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw"
             className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
         )}
@@ -110,9 +110,9 @@ export function ProductTile({ product, priority = false, comingSoon = false }: {
 }
 
 /** A card-shaped note at the end of the list. */
-export function FillerTile({ children }: { children: React.ReactNode }) {
+export function FillerTile({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className="flex min-h-56 flex-col justify-end border border-line p-6 font-card lg:p-9">
+    <div className={`flex min-h-56 flex-col justify-end border border-line p-6 font-card lg:p-9 ${className}`}>
       {children}
     </div>
   );
