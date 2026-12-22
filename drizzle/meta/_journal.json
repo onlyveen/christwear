@@ -29,6 +29,13 @@
       "when": 1797937759063,
       "tag": "0003_no-language-names",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797954601959,
+      "tag": "0004_unconfirmed-details",
+      "breakpoints": true
     }
   ]
 }

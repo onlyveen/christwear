@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { site, storeMode, whatsappLink } from "@/config/site";
+import { site, siteUrl, storeMode, whatsappLink } from "@/config/site";
 import { collections, isPurchasable, skuFor, type Product, type Size } from "@/data/products";
 import { getProductBySlug, visibleProducts } from "@/lib/catalog";
 import { AddToBag, type AddToBagProduct } from "@/components/product/AddToBag";
@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
   const groupWa = whatsappLink(
     `Hi! I'd like a group order of ${product.code} ${product.name.replace(/\.$/, "")} (${site.groupOrderMin}+ tees).`,
   );
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${site.domain}`;
+  const base = siteUrl();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -67,7 +67,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
     sku: product.code,
     description: product.story,
     brand: { "@type": "Brand", name: site.name },
-    image: product.images.map((i) => new URL(i.src, siteUrl).toString()),
+    image: product.images.map((i) => new URL(i.src, base).toString()),
     offers: {
       "@type": "Offer",
       priceCurrency: "INR",
@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
           : product.status === "preorder"
             ? "https://schema.org/PreOrder"
             : "https://schema.org/InStock",
-      url: new URL(`/p/${product.slug}`, siteUrl).toString(),
+      url: new URL(`/p/${product.slug}`, base).toString(),
     },
   };
 
@@ -128,10 +128,12 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
               <h2 className="label text-muted">The story</h2>
               <p className="mt-1 max-w-[52ch]">{product.story}</p>
             </div>
-            <div>
-              <h2 className="label text-muted">Fabric</h2>
-              <p className="mt-1">{product.fabric}</p>
-            </div>
+            {product.fabric && (
+              <div>
+                <h2 className="label text-muted">Fabric</h2>
+                <p className="mt-1">{product.fabric}</p>
+              </div>
+            )}
             <div>
               <h2 className="label text-muted">Care</h2>
               <p className="mt-1">Wash inside out, cold water. No tumble dry. Don&apos;t iron on the print.</p>

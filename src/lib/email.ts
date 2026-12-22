@@ -1,5 +1,5 @@
 import "server-only";
-import { site } from "@/config/site";
+import { site, siteHost } from "@/config/site";
 import { env } from "./env";
 import { formatINR } from "./money";
 import type { OrderWithItems } from "./orders";
@@ -31,7 +31,7 @@ function itemsTable(order: OrderWithItems) {
     )
     .join("");
   return `<table style="border-collapse:collapse;font-size:14px">${rows}
-<tr><td style="padding:8px 12px 0 0">Shipping</td><td align="right">${formatINR(order.shippingPaise)}</td></tr>
+<tr><td style="padding:8px 12px 0 0">Shipping</td><td align="right">${order.shippingPaise ? formatINR(order.shippingPaise) : "Free"}</td></tr>
 <tr><td style="padding:4px 12px 0 0"><b>Total</b></td><td align="right"><b>${formatINR(order.totalPaise)}</b></td></tr></table>`;
 }
 
@@ -42,13 +42,13 @@ function itemsText(order: OrderWithItems) {
 function wrap(body: string) {
   return `<div style="font-family:Inter,Arial,Helvetica,sans-serif;color:#111;max-width:520px">
 <p style="font-weight:700;letter-spacing:.04em">${escapeHtml(site.name.toUpperCase())}</p>${body}
-<p style="color:#555;font-size:12px;margin-top:24px">${escapeHtml(site.name)} · ${escapeHtml(site.domain)}</p></div>`;
+<p style="color:#555;font-size:12px;margin-top:24px">${escapeHtml(site.name)} · ${escapeHtml(siteHost())}</p></div>`;
 }
 
 export async function sendOrderConfirmation(order: OrderWithItems) {
   const url = `${env().NEXT_PUBLIC_SITE_URL}/order/${order.publicId}`;
   const delivery =
-    order.deliveryMethod === "pickup" ? `${site.pickupLabel}. We'll WhatsApp you when it's ready.` : "We'll email you the tracking link when it ships.";
+    order.deliveryMethod === "pickup" ? `${site.pickupLabel ?? "Pickup"}. We'll WhatsApp you when it's ready.` : "We'll send you the tracking link when it ships.";
   await send({
     to: order.email,
     subject: `Order ${order.number} confirmed`,
@@ -64,7 +64,7 @@ export async function sendOwnerNewOrder(order: OrderWithItems) {
   const url = `${env().NEXT_PUBLIC_SITE_URL}/admin/orders/${order.id}`;
   const addr = order.address
     ? `${order.address.line1}, ${order.address.line2 ? order.address.line2 + ", " : ""}${order.address.city}, ${order.address.state} ${order.address.pincode}`
-    : site.pickupLabel;
+    : (site.pickupLabel ?? "Pickup");
   const warning = order.stockIssue ? "<p style=\"color:#b00020\"><b>Stock issue:</b> paid after the hold expired and stock ran short. Check before printing.</p>" : "";
   await send({
     to: owner,

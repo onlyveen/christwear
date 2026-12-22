@@ -55,6 +55,7 @@ export function CheckoutForm() {
   const session = useRef<{ fingerprint: string; data: Session } | null>(null);
 
   const shipping = delivery === "ship" ? site.shippingPaise : 0;
+  const shipLabel = site.shippingPaise === 0 ? "Free" : formatINR(site.shippingPaise);
 
   if (!ready) return <p className="px-5 py-10 text-muted lg:px-10">Loading…</p>;
   if (rows.length === 0) {
@@ -199,10 +200,11 @@ export function CheckoutForm() {
 
         <fieldset className="grid gap-3">
           <legend className="label mb-3 text-muted">Delivery</legend>
+          {site.pickupLabel ? (
           <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
             {(
               [
-                ["ship", "Ship to me", formatINR(site.shippingPaise)],
+                ["ship", "Ship to me", shipLabel],
                 ["pickup", site.pickupLabel, "Free"],
               ] as const
             ).map(([value, label, price]) => (
@@ -222,6 +224,9 @@ export function CheckoutForm() {
               </label>
             ))}
           </div>
+          ) : (
+            <p className="text-[13px]">Shipping across India · {shipLabel}</p>
+          )}
 
           {delivery === "ship" ? (
             <div className="grid gap-3">

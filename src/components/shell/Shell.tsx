@@ -7,6 +7,7 @@ import { FOOTER_LINKS, NAV } from "./nav";
 import { BagButton, MenuButton } from "./ShellClient";
 
 export function Shell({ children }: { children: ReactNode }) {
+  const ig = instagramLink();
   const wa = whatsappLink("Hi! I have a question about an order.");
   const groupWa = whatsappLink(`Hi! I'd like to place a group order (${site.groupOrderMin}+ tees).`);
 
@@ -55,17 +56,21 @@ export function Shell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="flex flex-col items-center gap-5 bg-accent py-6 text-white">
-          <a href={instagramLink()} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <InstagramIcon className="h-4 w-4" />
-          </a>
+          {ig && (
+            <a href={ig} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <InstagramIcon className="h-4 w-4" />
+            </a>
+          )}
           {wa && (
             <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
               <WhatsAppIcon className="h-4 w-4" />
             </a>
           )}
-          <a href={`mailto:${site.supportEmail}`} aria-label="Email">
-            <MailIcon className="h-4 w-4" />
-          </a>
+          {site.supportEmail && (
+            <a href={`mailto:${site.supportEmail}`} aria-label="Email">
+              <MailIcon className="h-4 w-4" />
+            </a>
+          )}
         </div>
       </aside>
 
@@ -77,7 +82,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <Image src="/brand/logo.svg" alt={site.name} width={309} height={242} unoptimized className="h-16 w-auto" />
-              <p className="mt-3 text-muted">{site.tagline}. Made to order in India.</p>
+              <p className="mt-3 text-muted">
+                {site.tagline}. {site.signOff}
+              </p>
             </div>
             <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Policies">
               {FOOTER_LINKS.map((l) => (
@@ -88,9 +95,11 @@ export function Shell({ children }: { children: ReactNode }) {
             </nav>
           </div>
           <div className="mt-6 flex gap-5 lg:hidden">
-            <a href={instagramLink()} className="label" target="_blank" rel="noopener noreferrer">
-              Instagram
-            </a>
+            {ig && (
+              <a href={ig} className="label" target="_blank" rel="noopener noreferrer">
+                Instagram
+              </a>
+            )}
             {wa && (
               <a href={wa} className="label" target="_blank" rel="noopener noreferrer">
                 WhatsApp

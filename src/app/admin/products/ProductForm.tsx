@@ -59,7 +59,7 @@ export function ProductForm({ product, nextPosition = 1 }: { product?: Product; 
             <div className="flex flex-wrap gap-2">
               {SIZES.map((s) => (
                 <label key={s} className="flex min-h-11 cursor-pointer items-center gap-2 border border-line px-3 text-[13px]">
-                  <input type="checkbox" name="sizes" value={s} defaultChecked={p ? p.sizes.includes(s) : true} />
+                  <input type="checkbox" name="sizes" value={s} defaultChecked={p ? p.sizes.includes(s) : s !== "XS" && s !== "3XL"} />
                   {s}
                 </label>
               ))}
@@ -69,8 +69,8 @@ export function ProductForm({ product, nextPosition = 1 }: { product?: Product; 
           <Field label="The story">
             <textarea name="story" className="field min-h-28" maxLength={600} defaultValue={p?.story ?? ""} />
           </Field>
-          <Field label="Fabric">
-            <input name="fabric" className="field" maxLength={200} defaultValue={p?.fabric ?? "200 GSM combed cotton, bio-washed, regular fit."} />
+          <Field label="Fabric (optional)" hint="Shown on the design page only when filled in">
+            <input name="fabric" className="field" maxLength={200} defaultValue={p?.fabric ?? ""} placeholder="e.g. 180 GSM cotton, regular fit" />
           </Field>
           <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-4">
             <Field label="Web address" hint={p ? `/p/${p.slug}` : "Leave empty to make one from the name"}>

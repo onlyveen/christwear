@@ -15,6 +15,7 @@ import {
   TransitionError,
 } from "@/lib/orders";
 import { CartError } from "@/lib/pricing";
+import { site } from "@/config/site";
 import { processRazorpayEvent } from "@/lib/webhooks";
 import { checkoutInput, fakeGateway, minutes, testDb } from "./helpers";
 
@@ -35,7 +36,7 @@ describe("checkout, payment and stock", () => {
   it("prices on the server and opens a gateway order for the exact total", async () => {
     const { gateway, calls } = fakeGateway();
     const res = await createCheckout(db, gateway, checkoutInput([{ productId: "cw-001", size: "M", qty: 2 }]), { now: T0 });
-    expect(res.amountPaise).toBe(2 * 39900 + 6000);
+    expect(res.amountPaise).toBe(2 * 39900 + site.shippingPaise);
     expect(calls[0]!.amountPaise).toBe(res.amountPaise);
     const order = await getOrderByPublicId(db, res.publicId);
     expect(order?.status).toBe("pending_payment");

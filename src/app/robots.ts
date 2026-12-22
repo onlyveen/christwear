@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/config/site";
+import { siteUrl } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${site.domain}`;
+  const base = siteUrl();
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api/", "/checkout", "/bag", "/order/"] },
     sitemap: `${base}/sitemap.xml`,

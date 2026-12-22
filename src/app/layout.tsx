@@ -5,9 +5,9 @@ import "@fontsource/grape-nuts/latin-400.css";
 import "@fontsource/noto-sans-telugu/500.css";
 import "@fontsource/noto-sans-telugu/700.css";
 import "./globals.css";
-import { site } from "@/config/site";
+import { site, siteUrl as siteUrlFromConfig } from "@/config/site";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${site.domain}`;
+const siteUrl = siteUrlFromConfig();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

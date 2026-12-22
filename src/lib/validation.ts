@@ -55,6 +55,9 @@ export const checkoutSchema = z
     if (v.deliveryMethod === "ship" && !v.address) {
       ctx.addIssue({ code: "custom", path: ["address"], message: "Address is required for shipping" });
     }
+    if (v.deliveryMethod === "pickup" && !site.pickupLabel) {
+      ctx.addIssue({ code: "custom", path: ["deliveryMethod"], message: "Pickup isn't available" });
+    }
   });
 
 export type CheckoutInput = z.infer<typeof checkoutSchema>;

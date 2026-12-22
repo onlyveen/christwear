@@ -87,7 +87,7 @@ Customers get an order confirmation and a shipped email; you get a new-order ema
 1. In `/admin/products`, press **Add a design**. Fill in the name, price and sizes, and add photos (the browser shrinks them to at most 2000 px before upload; PNGs keep transparency). New designs start hidden.
 2. Set quantities in `/admin/stock`, then switch the design's status to Pre-order or In stock. The site updates on save.
 
-Photos are stored in the `images` table and served from `/img/<id>` with a one-year cache. Uploads never saved onto a design are removed by the daily cleanup after a day. The starter designs in `src/data/seed-products.ts` are written only when the products table is empty; the SVG tees in `public/products/` are placeholders.
+Photos are stored in the `images` table and served from `/img/<id>` with a one-year cache. Uploads never saved onto a design are removed by the daily cleanup after a day. The launch designs come from `drizzle/0002_launch-designs.sql` (and `src/data/seed-products.ts` for an empty database); their photos are in `public/products/`.
 
 ## 4. Security
 

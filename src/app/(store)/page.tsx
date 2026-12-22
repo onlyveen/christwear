@@ -11,6 +11,7 @@ export default async function HomePage() {
   const products = await visibleProducts();
   const comingSoon = storeMode() === "coming_soon";
   const title = collections[products[0]?.collection ?? ""]?.title ?? "Shop";
+  const ig = instagramLink();
   const groupWa = whatsappLink(`Hi! I'd like to place a group order (${site.groupOrderMin}+ tees).`);
 
   return (
@@ -55,20 +56,21 @@ export default async function HomePage() {
           ].join(" ")}
         >
           <p className="text-[13px] text-muted">Next drop</p>
-          <p className="mt-2 max-w-[18ch] text-[22px] font-semibold leading-tight">New designs every month.</p>
-          <p className="mt-4 text-[13px]">
-            <a href={instagramLink()} className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">
-              Follow on Instagram
-            </a>
-            {groupWa && (
-              <>
-                {" · "}
+          <p className="mt-2 max-w-[18ch] text-[22px] font-semibold leading-tight">More designs coming soon.</p>
+          {(ig || groupWa) && (
+            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+              {ig && (
+                <a href={ig} className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+                  Follow on Instagram
+                </a>
+              )}
+              {groupWa && (
                 <a href={groupWa} className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">
                   Group orders
                 </a>
-              </>
-            )}
-          </p>
+              )}
+            </p>
+          )}
         </FillerTile>
       </section>
 
@@ -81,13 +83,14 @@ export default async function HomePage() {
           <div>
             <p className="label text-muted">Fit</p>
             <p className="mt-2 max-w-[36ch]">
-              Regular fit, 200 GSM cotton. Check the <Link href="/size-guide" className="underline underline-offset-4">size guide</Link> before you order.
+              Check the <Link href="/size-guide" className="underline underline-offset-4">size guide</Link> for measurements before you order.
             </p>
           </div>
           <div>
             <p className="label text-muted">Exchanges</p>
             <p className="mt-2 max-w-[36ch]">
-              Wrong size? One free exchange within 7 days. <Link href="/refunds" className="underline underline-offset-4">Details</Link>.
+              Wrong size? One exchange within 7 days, and we ship the new size free.{" "}
+              <Link href="/refunds" className="underline underline-offset-4">Details</Link>.
             </p>
           </div>
         </section>

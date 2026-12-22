@@ -3,6 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { refresh, updateTag } from "next/cache";
+import { SIZES } from "@/data/products";
 import { z } from "zod";
 import { ADMIN_COOKIE, isLoginBlocked, recordLoginAttempt, signSession, verifyPassword } from "@/lib/admin-auth";
 import { requireAdmin } from "@/lib/admin-session";
@@ -79,7 +80,7 @@ export async function orderAction(_: ActionState, formData: FormData): Promise<A
 }
 
 const stockSchema = z.object({
-  sku: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*-(S|M|L|XL|XXL)$/),
+  sku: z.string().regex(new RegExp(`^[a-z0-9]+(-[a-z0-9]+)*-(${SIZES.join("|")})$`)),
   onHand: z.coerce.number().int().min(0).max(100_000),
 });
 

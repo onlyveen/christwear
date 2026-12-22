@@ -96,7 +96,8 @@ export function BagView() {
           <dd className="tabular-nums">{formatINR(subtotal)}</dd>
           <dt className="text-muted">Shipping</dt>
           <dd className="text-right text-muted">
-            {formatINR(site.shippingPaise)} or free pickup
+            {site.shippingPaise === 0 ? "Free" : formatINR(site.shippingPaise)}
+            {site.pickupLabel && " or free pickup"}
           </dd>
         </dl>
         <Link href="/checkout" className="btn mt-6 w-full">

@@ -2,7 +2,7 @@
 // The catalog itself lives in the database (`products` table) and is edited in
 // /admin/products. First-run data is in ./seed-products.ts.
 
-export const SIZES = ["S", "M", "L", "XL", "XXL"] as const;
+export const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "3XL"] as const;
 export type Size = (typeof SIZES)[number];
 
 export const PRODUCT_STATUSES = ["preorder", "in_stock", "sold_out", "hidden"] as const;
@@ -66,7 +66,7 @@ export function toBagProduct(p: Product): BagProduct {
   };
 }
 
-/** Uploaded photos (served from the database) and the placeholder art in /public/products. */
+/** Uploaded photos (served from the database) and the launch photos in /public/products. */
 export const IMAGE_SRC = /^(\/img\/[A-Za-z0-9_-]{16,64}|\/products\/[a-z0-9-]+\.(svg|png|jpe?g|webp))$/;
 
 export function isSvg(src: string) {

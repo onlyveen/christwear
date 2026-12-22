@@ -94,7 +94,7 @@ async function OrderDetails({ params }: { params: Promise<{ publicId: string }> 
         </dl>
         <div className="mt-6 grid gap-1 border-t border-line pt-6">
           <p className="label text-muted">Delivery</p>
-          <p>{order.deliveryMethod === "pickup" ? site.pickupLabel : `Shipping to ${order.address?.city ?? ""}, ${order.address?.state ?? ""}`}</p>
+          <p>{order.deliveryMethod === "pickup" ? (site.pickupLabel ?? "Pickup") : `Shipping to ${order.address?.city ?? ""}, ${order.address?.state ?? ""}`}</p>
           <p className="text-muted">{maskPhone(order.phone)}</p>
         </div>
         {help && (

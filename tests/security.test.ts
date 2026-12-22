@@ -1,4 +1,5 @@
 import { createHmac } from "node:crypto";
+import { site } from "@/config/site";
 import { describe, expect, it } from "vitest";
 import {
   hashPassword,
@@ -82,10 +83,10 @@ describe("input handling", () => {
     expect(normalizeIndianMobile("5876543210")).toBeNull();
   });
 
-  it("requires an address only for shipping", () => {
+  it("requires an address for shipping, and refuses pickup unless the store offers it", () => {
     const base = { name: "A", phone: "9876543210", email: "a@b.co", note: "", lines: [{ productId: "cw-001", size: "M", qty: 1 }] };
     expect(checkoutSchema.safeParse({ ...base, deliveryMethod: "ship" }).success).toBe(false);
-    expect(checkoutSchema.safeParse({ ...base, deliveryMethod: "pickup" }).success).toBe(true);
+    expect(checkoutSchema.safeParse({ ...base, deliveryMethod: "pickup" }).success).toBe(site.pickupLabel !== null);
   });
 
   it("neutralises CSV formulas and escapes HTML", () => {

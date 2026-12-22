@@ -7,12 +7,15 @@ export const metadata: Metadata = { title: "Size guide" };
 export default function SizeGuidePage() {
   return (
     <ContentPage title="Size guide">
-      <p>All tees are a regular unisex fit in 200 GSM pre-shrunk cotton. Measurements are of the garment laid flat.</p>
-      <div className="mt-6 max-w-xl">
+      <p>Garment measurements, in inches unless marked. Each design page lists the sizes it comes in.</p>
+      <div className="mt-6 max-w-2xl">
         <SizeChart />
       </div>
       <h2>Between sizes?</h2>
-      <p>Size up for a relaxed fit. If it doesn&apos;t fit, you get one free size exchange within 7 days (unworn, unwashed).</p>
+      <p>
+        Size up for a relaxed fit. If it doesn&apos;t fit, you can exchange it once within 7 days of delivery (unworn,
+        unwashed); we ship the new size free.
+      </p>
     </ContentPage>
   );
 }

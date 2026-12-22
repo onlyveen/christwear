@@ -3,8 +3,8 @@ import type { Product, Size } from "./products";
 // Written to the database only when the products table is empty. The launch
 // designs also arrive through migration drizzle/0002_launch-designs.sql; after
 // that, edit designs in /admin/products.
-const fabric = "200 GSM combed cotton, bio-washed, regular fit.";
-const launch = { collection: "launch-drop", pricePaise: 39900, compareAtPaise: 59900, status: "preorder", shipsBy: "20 Jan" } as const;
+const fabric = ""; // set per design in the admin once confirmed with the printer
+const launch = { collection: "launch-drop", pricePaise: 39900, compareAtPaise: 59900, status: "preorder" } as const;
 const sizes: Size[] = ["S", "M", "L", "XL", "XXL"];
 const initialStock: Partial<Record<Size, number>> = { S: 3, M: 6, L: 6, XL: 4, XXL: 1 };
 

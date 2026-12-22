@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/ContentPage";
+import { site } from "@/config/site";
 
 export const metadata: Metadata = { title: "Exchanges & refunds" };
 
 export default function RefundsPage() {
   return (
-    <ContentPage title="Exchanges & refunds" updated="TODO(owner): date">
+    <ContentPage title="Exchanges & refunds" updated={site.policiesUpdated}>
       <h2>Exchanges & replacements</h2>
       <ul>
-        <li>Damaged, misprinted or wrong size sent? Message a photo within 7 days and we&apos;ll replace it free.</li>
-        <li>Need a different size? One exchange within 7 days, unworn and unwashed, subject to stock. You pay return shipping (free for Bengaluru pickup).</li>
+        <li>Damaged, misprinted or wrong size sent? Message us a photo within 7 days and we&apos;ll replace it free.</li>
+        <li>
+          Need a different size? One exchange within 7 days of delivery, unworn and unwashed, subject to stock. You send
+          the tee back; we ship the new size free.
+        </li>
         <li>Print issue within 30 days of normal washing? We&apos;ll replace it.</li>
-        <li>Items are made to order, so we can&apos;t accept returns for a change of mind.</li>
+        <li>Every tee is made to order, so we can&apos;t accept returns for a change of mind.</li>
       </ul>
       <h2>Refunds</h2>
       <p>

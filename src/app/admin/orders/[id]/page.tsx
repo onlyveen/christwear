@@ -65,7 +65,7 @@ async function OrderAdmin({ params }: { params: Promise<{ id: string }> }) {
               {order.address.city}, {order.address.state} {order.address.pincode}
             </address>
           ) : (
-            <p>{site.pickupLabel}</p>
+            <p>{site.pickupLabel ?? "Pickup"}</p>
           )}
           {order.trackingUrl && (
             <a href={order.trackingUrl} className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">

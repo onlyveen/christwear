@@ -1,30 +1,40 @@
 // Single source of truth for brand and store settings.
-// The brand name is pending a trademark check — change it here only.
 
 export const site = {
   name: "The Christ Wear",
-  domain: "thechristwear.com",
+  /** Used when NEXT_PUBLIC_SITE_URL isn't set. */
+  url: "https://thechristwear.com",
   tagline: "Be a Cool Christian",
   description: "Be a Cool Christian. Faith tees with scripture and bold, joyful designs. Made to order in India.",
+  signOff: "Love from Vizag ❤️",
   // Accent for the social block and highlights: black, to match the ink buttons. (The logo keeps its own blue.)
   accent: "#111111",
-  instagramHandle: "christwearindia",
-  // Flat shipping fee for "Ship to me", in paise (₹60).
-  shippingPaise: 6000,
-  pickupLabel: "Pickup in Bengaluru",
+  /** Without the @. Empty hides every Instagram link. */
+  instagramHandle: "",
+  /** Shipping for every order, in paise. 0 = free shipping. */
+  shippingPaise: 0,
+  /** A pickup option at checkout, e.g. "Pickup in Visakhapatnam". null = no pickup. */
+  pickupLabel: null as string | null,
   // Payment hold: how long stock stays reserved while the customer pays.
   holdMinutes: 20,
   // Order limits (bigger group orders go through WhatsApp).
   maxQtyPerLine: 10,
   maxQtyPerOrder: 20,
   groupOrderMin: 20,
-  // Contact shown on /contact (TODO(owner): fill in).
+  /** Shown on the contact and privacy pages. Empty hides it (WhatsApp is the main contact). */
   supportEmail: "hello@thechristwear.com",
+  /** Who runs the store, for the legal pages (Consumer Protection (E-Commerce) Rules, 2020). */
+  owner: {
+    name: "Sudha Rani",
+    place: "Visakhapatnam, Andhra Pradesh",
+  },
   grievanceOfficer: {
-    name: "TODO(owner): full name",
+    name: "Sudha Rani",
     email: "grievance@thechristwear.com",
   },
-} as const;
+  /** "Last updated" date on the policy pages. */
+  policiesUpdated: "22 December 2026",
+};
 
 export type StoreMode = "coming_soon" | "live";
 
@@ -32,13 +42,33 @@ export function storeMode(): StoreMode {
   return process.env.NEXT_PUBLIC_STORE_MODE === "live" ? "live" : "coming_soon";
 }
 
+export function siteUrl(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL || site.url).replace(/\/+$/, "");
+}
+
+export function siteHost(): string {
+  return new URL(siteUrl()).host;
+}
+
+function whatsappDigits(): string {
+  return (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+}
+
 export function whatsappLink(message?: string): string | null {
-  const number = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+  const number = whatsappDigits();
   if (!number) return null;
   const text = message ? `?text=${encodeURIComponent(message)}` : "";
   return `https://wa.me/${number}${text}`;
 }
 
-export function instagramLink(): string {
-  return `https://instagram.com/${site.instagramHandle}`;
+/** "+91 89191 42151" for an Indian number, else "+<digits>". */
+export function whatsappDisplay(): string | null {
+  const n = whatsappDigits();
+  if (!n) return null;
+  if (n.length === 12 && n.startsWith("91")) return `+91 ${n.slice(2, 7)} ${n.slice(7)}`;
+  return `+${n}`;
+}
+
+export function instagramLink(): string | null {
+  return site.instagramHandle ? `https://instagram.com/${site.instagramHandle}` : null;
 }

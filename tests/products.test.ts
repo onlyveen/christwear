@@ -123,7 +123,7 @@ describe("catalog in the database", () => {
     await saveProduct(db, "cw-001", form({ name: "Signature Tee.", slug: "signature-tee", price: "549", sizes: ["S", "M", "L", "XL", "XXL"] }));
     const { gateway } = fakeGateway();
     const res = await createCheckout(db, gateway, checkoutInput([{ productId: "cw-001", size: "M", qty: 1 }]));
-    expect(res.amountPaise).toBe(54900 + 6000);
+    expect(res.amountPaise).toBe(54900); // free shipping
 
     await saveProduct(db, "cw-002", form({ name: "Seek Him First Tee.", slug: "seek-him-first-tee", status: "hidden" }));
     await expect(
