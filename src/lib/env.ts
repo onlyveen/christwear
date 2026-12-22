@@ -3,8 +3,16 @@ import { z } from "zod";
 
 // Server-only environment. Validated lazily (on first use) so `next build`
 // works without production secrets. Never import this from a client component.
+// Forgiving about copy-paste: trims whitespace and one pair of wrapping quotes.
 // Empty strings count as unset.
-const opt = (v: unknown) => (v === "" ? undefined : v);
+function clean(v: string | undefined): string | undefined {
+  if (v === undefined) return undefined;
+  let s = v.trim();
+  if (s.length >= 2 && ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'")))) {
+    s = s.slice(1, -1).trim();
+  }
+  return s === "" ? undefined : s;
+}
 
 const schema = z.object({
   DATABASE_URL: z.string().url(),
@@ -17,7 +25,10 @@ const schema = z.object({
   RAZORPAY_KEY_ID: z.string().regex(/^rzp_(test|live)_/, "Expected a Razorpay key id").optional(),
   RAZORPAY_KEY_SECRET: z.string().min(10).optional(),
   RAZORPAY_WEBHOOK_SECRET: z.string().min(16).optional(),
-  ADMIN_PASSWORD_HASH: z.string().startsWith("scrypt:").optional(),
+  ADMIN_PASSWORD_HASH: z
+    .string()
+    .startsWith("scrypt:", "Expected the output of `npm run admin:hash` (starts with scrypt:)")
+    .optional(),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().optional(),
   OWNER_EMAIL: z.string().email().optional(),
@@ -31,11 +42,18 @@ let cached: ServerEnv | undefined;
 
 export function env(): ServerEnv {
   if (cached) return cached;
-  const raw = Object.fromEntries(Object.entries(process.env).map(([k, v]) => [k, opt(v)]));
+  const raw = Object.fromEntries(Object.entries(process.env).map(([k, v]) => [k, clean(v)]));
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
-    const fields = parsed.error.issues.map((i) => i.path.join(".")).join(", ");
-    // Names only — never print values.
+    // Names and rule only — never print values. Lengths help spot a bad paste.
+    const fields = parsed.error.issues
+      .map((i) => {
+        const key = i.path.join(".");
+        const value = raw[key];
+        const shape = value === undefined ? "not set" : `set, ${String(value).length} chars`;
+        return `${key} (${shape}: ${i.message})`;
+      })
+      .join("; ");
     throw new Error(`Missing or invalid environment variables: ${fields}`);
   }
   cached = parsed.data;
