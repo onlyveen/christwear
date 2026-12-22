@@ -2,12 +2,14 @@
 
 import { createContext, use, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { site } from "@/config/site";
-import { getProductById, isPurchasable, SIZES, type Size } from "@/data/products";
+import { SIZES, type BagProduct, type Size } from "@/data/products";
 
 export type BagLine = { productId: string; size: Size; qty: number };
 
 type BagContextValue = {
+  /** Lines for designs that are still on sale; others are dropped from view. */
   lines: BagLine[];
+  products: Map<string, BagProduct>;
   count: number;
   /** False during server render and hydration; true once the saved bag is read. */
   ready: boolean;
@@ -21,16 +23,16 @@ const BagContext = createContext<BagContextValue | null>(null);
 const KEY = "cw_bag_v1";
 const SERVER_SNAPSHOT: BagLine[] = [];
 
+/** Shape check only; whether a design is still on sale is checked against the catalog in the provider. */
 function sanitize(raw: unknown): BagLine[] {
   if (!Array.isArray(raw)) return [];
   const out: BagLine[] = [];
-  for (const item of raw) {
+  for (const item of raw.slice(0, 50)) {
     const l = item as Partial<BagLine>;
-    const product = typeof l.productId === "string" ? getProductById(l.productId) : undefined;
-    if (!product || !isPurchasable(product)) continue;
-    if (!SIZES.includes(l.size as Size) || !product.sizes.includes(l.size as Size)) continue;
+    if (typeof l.productId !== "string" || l.productId.length > 40) continue;
+    if (!SIZES.includes(l.size as Size)) continue;
     const qty = Math.min(site.maxQtyPerLine, Math.max(1, Math.floor(Number(l.qty) || 0)));
-    out.push({ productId: product.id, size: l.size as Size, qty });
+    out.push({ productId: l.productId, size: l.size as Size, qty });
   }
   return out;
 }
@@ -77,14 +79,24 @@ function write(next: BagLine[]) {
 
 const noopSubscribe = () => () => {};
 
-export function BagProvider({ children }: { children: ReactNode }) {
-  const lines = useSyncExternalStore(subscribe, getSnapshot, () => SERVER_SNAPSHOT);
+export function BagProvider({ catalog, children }: { catalog: BagProduct[]; children: ReactNode }) {
+  const saved = useSyncExternalStore(subscribe, getSnapshot, () => SERVER_SNAPSHOT);
   const ready = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const products = useMemo(() => new Map(catalog.map((p) => [p.id, p])), [catalog]);
+  const lines = useMemo(
+    () =>
+      saved.filter((l) => {
+        const p = products.get(l.productId);
+        return p?.purchasable && p.sizes.includes(l.size);
+      }),
+    [saved, products],
+  );
 
   const value = useMemo<BagContextValue>(() => {
     const find = (id: string, size: Size) => lines.findIndex((l) => l.productId === id && l.size === size);
     return {
       lines,
+      products,
       ready,
       count: lines.reduce((n, l) => n + l.qty, 0),
       add(line) {
@@ -105,7 +117,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
         write([]);
       },
     };
-  }, [lines, ready]);
+  }, [lines, products, ready]);
 
   return <BagContext value={value}>{children}</BagContext>;
 }

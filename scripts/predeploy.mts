@@ -27,7 +27,7 @@ const pool = new Pool({ ...pgConfig(url, "require"), max: 1, connectionTimeoutMi
 try {
   await migrate(drizzle(pool), { migrationsFolder: "./drizzle" });
   const added = await seedInventory(drizzle(pool, { schema }) as unknown as Db);
-  console.log(`[predeploy] migrations applied; new stock rows: ${added}`);
+  console.log(`[predeploy] migrations applied; designs added: ${added.products}; new stock rows: ${added.skus}`);
 } finally {
   await pool.end();
 }

@@ -3,14 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/config/site";
-import { getProductById } from "@/data/products";
+import { isSvg } from "@/data/products";
 import { formatINR } from "@/lib/money";
 import { useBag } from "./BagProvider";
 
 export function useBagSummary() {
-  const { lines } = useBag();
+  const { lines, products } = useBag();
   const rows = lines.flatMap((l) => {
-    const product = getProductById(l.productId);
+    const product = products.get(l.productId);
     return product ? [{ ...l, product, lineTotal: product.pricePaise * l.qty }] : [];
   });
   const subtotal = rows.reduce((n, r) => n + r.lineTotal, 0);
@@ -40,14 +40,16 @@ export function BagView() {
         {rows.map((r) => (
           <li key={`${r.productId}-${r.size}`} className="grid grid-cols-[96px_1fr] gap-4 border-b border-line p-5 lg:px-10">
             <Link href={`/p/${r.product.slug}`} className="relative h-28 w-24">
-              <Image
-                src={r.product.images[0]!.src}
-                alt={r.product.images[0]!.alt}
-                fill
-                unoptimized={r.product.images[0]!.src.endsWith(".svg")}
-                sizes="96px"
-                className="object-contain"
-              />
+              {r.product.image && (
+                <Image
+                  src={r.product.image.src}
+                  alt={r.product.image.alt}
+                  fill
+                  unoptimized={isSvg(r.product.image.src)}
+                  sizes="96px"
+                  className="object-contain"
+                />
+              )}
             </Link>
             <div className="flex flex-col gap-2">
               <div className="flex justify-between gap-4">

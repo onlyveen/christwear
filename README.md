@@ -3,7 +3,7 @@
 A small Next.js store for Christian printed tees, with Razorpay payments and a Postgres database. It covers a catalog grid, product pages, a bag, checkout, order tracking pages, an owner admin, and a coming-soon mode with a waitlist.
 
 - **Stack:** Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · Postgres via Drizzle ORM · Razorpay · Resend email · Vercel.
-- **Spec:** `SPEC.md`. Product data lives in `src/data/products.ts` and brand settings in `src/config/site.ts`.
+- **Spec:** `SPEC.md`. Designs live in the database and are edited in `/admin/products`; brand settings are in `src/config/site.ts`.
 
 ---
 
@@ -83,11 +83,10 @@ Customers get an order confirmation and a shipped email; you get a new-order ema
 
 ### Adding a design
 
-1. Add photos to `public/products/`. Use WebP or AVIF with a transparent background, at least 1600×2000. Keep the same framing for every product.
-2. Add an entry to `src/data/products.ts`.
-3. Run `npm run db:seed` (with the owner URL) to create its stock rows, then set quantities in `/admin/stock`.
+1. In `/admin/products`, press **Add a design**. Fill in the name, price and sizes, and add photos (the browser shrinks them to at most 2000 px before upload; PNGs keep transparency). New designs start hidden.
+2. Set quantities in `/admin/stock`, then switch the design's status to Pre-order or In stock. The site updates on save.
 
-The SVG tees in `public/products/` are placeholders; replace them with real photos.
+Photos are stored in the `images` table and served from `/img/<id>` with a one-year cache. Uploads never saved onto a design are removed by the daily cleanup after a day. The starter designs in `src/data/seed-products.ts` are written only when the products table is empty; the SVG tees in `public/products/` are placeholders.
 
 ## 4. Security
 

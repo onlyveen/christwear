@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { getProductById } from "@/data/products";
 import { requireAdmin } from "@/lib/admin-session";
 import { getDb } from "@/lib/db/client";
 import { getAvailability } from "@/lib/inventory";
+import { productNames } from "@/lib/catalog";
 import { ActionForm } from "../ActionForm";
 import { updateStock } from "../actions";
 
@@ -14,7 +14,8 @@ export const instant = false;
 async function StockTable() {
   await connection();
   await requireAdmin();
-  const stock = [...(await getAvailability(getDb())).values()];
+  const [availability, names] = await Promise.all([getAvailability(getDb()), productNames()]);
+  const stock = [...availability.values()];
 
   return (
     <div className="overflow-x-auto border border-line">
@@ -37,11 +38,10 @@ async function StockTable() {
             </tr>
           )}
           {stock.map((r) => {
-            const p = getProductById(r.productId);
             return (
               <tr key={r.sku} className="border-b border-line last:border-0">
                 <td className="px-3 py-2 font-mono text-[12px]">{r.sku}</td>
-                <td className="px-3 py-2">{p ? `${p.code} ${p.name}` : r.productId}</td>
+                <td className="px-3 py-2">{names.get(r.productId) ?? r.productId}</td>
                 <td className="px-3 py-2">{r.size}</td>
                 <td className={`px-3 py-2 tabular-nums ${r.onHand < 0 ? "text-danger" : ""}`}>{r.onHand}</td>
                 <td className="px-3 py-2 tabular-nums text-muted">{r.held}</td>

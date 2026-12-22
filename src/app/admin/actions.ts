@@ -2,7 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { refresh } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { z } from "zod";
 import { ADMIN_COOKIE, isLoginBlocked, recordLoginAttempt, signSession, verifyPassword } from "@/lib/admin-auth";
 import { requireAdmin } from "@/lib/admin-session";
@@ -11,6 +11,8 @@ import { env, need } from "@/lib/env";
 import { setOnHand } from "@/lib/inventory";
 import { notifyShipped } from "@/lib/notify";
 import { applyAdminAction, TransitionError } from "@/lib/orders";
+import { CATALOG_TAG } from "@/lib/catalog";
+import { ProductSaveError, productFormSchema, saveProduct } from "@/lib/products-db";
 import { clientIp, hashIp } from "@/lib/security";
 
 export type ActionState = { error?: string; ok?: string };
@@ -92,4 +94,45 @@ export async function updateStock(_: ActionState, formData: FormData): Promise<A
   } catch (err) {
     return { error: (err as Error).message };
   }
+}
+
+export async function saveProductAction(_: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const field = (k: string) => String(formData.get(k) ?? "");
+  const id = field("id") || undefined;
+  if (id && !/^cw-\d{3,6}$/.test(id)) return { error: "Unknown design." };
+
+  let images: unknown;
+  try {
+    images = JSON.parse(field("images") || "[]");
+  } catch {
+    return { error: "The photo list couldn't be read. Reload the page and try again." };
+  }
+  const parsed = productFormSchema.safeParse({
+    name: field("name"),
+    nameNative: field("nameNative"),
+    slug: field("slug"),
+    price: field("price"),
+    compareAt: field("compareAt"),
+    status: field("status"),
+    shipsBy: field("shipsBy"),
+    sizes: formData.getAll("sizes").map(String),
+    story: field("story"),
+    fabric: field("fabric"),
+    position: field("position") || "0",
+    images,
+  });
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
+
+  let savedId: string;
+  try {
+    savedId = await saveProduct(getDb(), id, parsed.data);
+  } catch (err) {
+    if (err instanceof ProductSaveError) return { error: err.message };
+    console.error("[admin/products] save failed", err);
+    return { error: "Couldn't save. Try again." };
+  }
+  updateTag(CATALOG_TAG); // storefront pages show the change on the next visit
+  if (!id) redirect(`/admin/products/${savedId}?created=1`);
+  return { ok: "Saved. The site shows the change now." };
 }

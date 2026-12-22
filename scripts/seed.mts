@@ -13,4 +13,4 @@ const ssl = process.env.DATABASE_SSL === "disable" ? "disable" : "require";
 const pool = new Pool({ ...pgConfig(url, ssl), max: 1 });
 const added = await seedInventory(drizzle(pool, { schema }) as unknown as Db);
 await pool.end();
-console.log(`Inventory rows added: ${added}`);
+console.log(`Designs added: ${added.products}; stock rows added: ${added.skus}`);

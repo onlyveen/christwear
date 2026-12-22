@@ -5,6 +5,7 @@ import type { Db } from "./db/types";
 import { newOrderNumber, newPublicId } from "./ids";
 import { commitReservations, releaseReservations, reserveStock } from "./inventory";
 import { priceCart } from "./pricing";
+import { getProductsByIds } from "./products-db";
 import type { PaymentGateway } from "./razorpay";
 import type { CheckoutInput } from "./validation";
 
@@ -34,7 +35,8 @@ export async function createCheckout(
   opts: { now?: Date; ipHash?: string } = {},
 ) {
   const now = opts.now ?? new Date();
-  const totals = priceCart(input.lines, input.deliveryMethod);
+  const catalog = await getProductsByIds(db, input.lines.map((l) => l.productId));
+  const totals = priceCart(input.lines, input.deliveryMethod, catalog);
 
   if (opts.ipHash) {
     const [{ n }] = await db

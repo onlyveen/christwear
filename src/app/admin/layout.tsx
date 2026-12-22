@@ -13,12 +13,16 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-line bg-page px-4 lg:px-8">
-        <Link href="/admin" className="wordmark text-lg">
-          {site.name} <span className="text-muted">admin</span>
+        <Link href="/admin" className="wordmark shrink-0 text-lg">
+          <span className="max-sm:hidden">{site.name} </span>
+          <span className="text-muted">admin</span>
         </Link>
-        <nav className="flex items-center gap-5 text-[12px]" aria-label="Admin">
+        <nav className="flex items-center gap-4 whitespace-nowrap text-[12px] sm:gap-5" aria-label="Admin">
           <Link href="/admin" className="label">
             Orders
+          </Link>
+          <Link href="/admin/products" className="label">
+            Products
           </Link>
           <Link href="/admin/stock" className="label">
             Stock

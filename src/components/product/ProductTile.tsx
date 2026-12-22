@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { skuFor, type Product } from "@/data/products";
+import { isSvg, skuFor, type Product } from "@/data/products";
 import { formatINR } from "@/lib/money";
 import { getStockMap } from "@/lib/store-data";
 
@@ -69,7 +69,7 @@ export function ProductTile({ product, priority = false, comingSoon = false }: {
             alt={front.alt}
             fill
             priority={priority}
-            unoptimized={front.src.endsWith(".svg")}
+            unoptimized={isSvg(front.src)}
             sizes="(min-width:1024px) 20vw, (min-width:640px) 30vw, 60vw"
             className={`object-contain object-bottom transition-opacity duration-300 ${back ? "group-hover:opacity-0" : ""}`}
           />
@@ -78,7 +78,7 @@ export function ProductTile({ product, priority = false, comingSoon = false }: {
               src={back.src}
               alt=""
               fill
-              unoptimized={back.src.endsWith(".svg")}
+              unoptimized={isSvg(back.src)}
               sizes="(min-width:1024px) 20vw, (min-width:640px) 30vw, 60vw"
               className="object-contain object-bottom opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             />

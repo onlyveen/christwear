@@ -11,5 +11,8 @@ GRANT USAGE ON SCHEMA public TO christwear_app;
 GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO christwear_app;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO christwear_app;
 
+-- The one exception: the daily cleanup removes photos uploaded but never saved onto a design.
+GRANT DELETE ON images TO christwear_app;
+
 -- Migrations history is the owner's business only.
 REVOKE ALL ON SCHEMA drizzle FROM christwear_app;

@@ -19,7 +19,7 @@ const added = await seedInventory(db as unknown as Db);
 
 const server = new PGLiteSocketServer({ db: pg, port, host: "127.0.0.1", maxConnections: 1 });
 await server.start();
-console.log(`Local Postgres ready on postgresql://postgres@127.0.0.1:${port}/postgres (seeded ${added} SKUs)`);
+console.log(`Local Postgres ready on postgresql://postgres@127.0.0.1:${port}/postgres (added ${added.products} designs, ${added.skus} SKUs)`);
 console.log("Use DATABASE_SSL=disable and DATABASE_POOL_MAX=1. Ctrl+C to stop.");
 
 const stop = async () => {

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { site, storeMode, whatsappLink } from "@/config/site";
-import { collections, getProductBySlug, isPurchasable, skuFor, visibleProducts, type Product, type Size } from "@/data/products";
+import { collections, isPurchasable, skuFor, type Product, type Size } from "@/data/products";
+import { getProductBySlug, visibleProducts } from "@/lib/catalog";
 import { AddToBag, type AddToBagProduct } from "@/components/product/AddToBag";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { Price } from "@/components/product/ProductTile";
@@ -11,13 +12,19 @@ import { SizeChart } from "@/components/SizeChart";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { getStockMap } from "@/lib/store-data";
 
-export function generateStaticParams() {
-  return visibleProducts().map((p) => ({ slug: p.slug }));
+// Designs added in the admin after a deploy have no prerendered page yet: let
+// their first visit render in full (then it's cached) instead of failing.
+export const instant = false;
+
+export async function generateStaticParams() {
+  const slugs = (await visibleProducts()).map((p) => ({ slug: p.slug }));
+  // Cache Components needs at least one; designs added later render on first visit.
+  return slugs.length > 0 ? slugs : [{ slug: "none" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/p/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) return {};
   const title = product.name.replace(/\.$/, "");
   return {
@@ -44,7 +51,7 @@ async function AddToBagWithStock({ product }: { product: Product }) {
 
 export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) notFound();
 
   const comingSoon = storeMode() === "coming_soon";
@@ -142,7 +149,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
       </div>
       <script
         type="application/ld+json"
-        // JSON-LD from our own static catalog; `<` is escaped so it can't close the tag.
+        // JSON-LD from our own catalog; `<` is escaped so text typed in the admin can't close the tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
     </>

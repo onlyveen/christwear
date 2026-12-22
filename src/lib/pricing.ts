@@ -1,4 +1,4 @@
-import { getProductById, isPurchasable, skuFor, type Size } from "@/data/products";
+import { isPurchasable, skuFor, type Product, type Size } from "@/data/products";
 import { site } from "@/config/site";
 import type { CartLineInput } from "./validation";
 
@@ -30,13 +30,18 @@ export class CartError extends Error {
 }
 
 /**
- * Price a cart using the server-side catalog only. Client-sent prices are
- * never read. Duplicate lines for the same SKU are merged.
+ * Price a cart using the server-side catalog only (read from the database by
+ * the caller). Client-sent prices are never read. Duplicate lines for the same
+ * SKU are merged.
  */
-export function priceCart(input: CartLineInput[], deliveryMethod: "ship" | "pickup"): Totals {
+export function priceCart(
+  input: CartLineInput[],
+  deliveryMethod: "ship" | "pickup",
+  catalog: Map<string, Product>,
+): Totals {
   const merged = new Map<string, PricedLine>();
   for (const line of input) {
-    const product = getProductById(line.productId);
+    const product = catalog.get(line.productId);
     if (!product || product.status === "hidden") {
       throw new CartError("unknown_product", "One of the items is no longer available.");
     }

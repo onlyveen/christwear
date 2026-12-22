@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { collections, visibleProducts } from "@/data/products";
+import { collections } from "@/data/products";
+import { visibleProducts } from "@/lib/catalog";
 import { instagramLink, site, storeMode, whatsappLink } from "@/config/site";
 import { FillerTile, ProductTile } from "@/components/product/ProductTile";
 import { SubHeader } from "@/components/shell/Shell";
 import { WaitlistForm } from "@/components/WaitlistForm";
 
-export default function HomePage() {
-  const products = visibleProducts();
+export default async function HomePage() {
+  const products = await visibleProducts();
   const comingSoon = storeMode() === "coming_soon";
   const title = collections[products[0]?.collection ?? ""]?.title ?? "Shop";
   const groupWa = whatsappLink(`Hi! I'd like to place a group order (${site.groupOrderMin}+ tees).`);
