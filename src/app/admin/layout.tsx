@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { site } from "@/config/site";
+import { logout } from "./actions";
+
+export const metadata: Metadata = {
+  title: { default: "Admin", template: `%s — ${site.name} admin` },
+  robots: { index: false, follow: false },
+};
+
+export default function AdminLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-line bg-page px-4 lg:px-8">
+        <Link href="/admin" className="wordmark text-lg">
+          {site.name} <span className="text-muted">admin</span>
+        </Link>
+        <nav className="flex items-center gap-5 text-[12px]" aria-label="Admin">
+          <Link href="/admin" className="label">
+            Orders
+          </Link>
+          <Link href="/admin/stock" className="label">
+            Stock
+          </Link>
+          <form action={logout}>
+            <button type="submit" className="label text-muted underline underline-offset-4">
+              Log out
+            </button>
+          </form>
+        </nav>
+      </header>
+      <main className="px-4 py-6 lg:px-8">{children}</main>
+    </div>
+  );
+}
