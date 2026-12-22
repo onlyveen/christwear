@@ -6,8 +6,8 @@ export const site = {
   domain: "christwearindia.com",
   tagline: "Be a Cool Christian",
   description: "Be a Cool Christian. Faith tees with scripture and bold, joyful designs. Made to order in India.",
-  // Brand blue, sampled from the logo. Used for the logo, social block and accents.
-  accent: "#133CCE",
+  // Accent for the social block and highlights: black, to match the ink buttons. (The logo keeps its own blue.)
+  accent: "#111111",
   instagramHandle: "christwearindia",
   // Flat shipping fee for "Ship to me", in paise (₹60).
   shippingPaise: 6000,

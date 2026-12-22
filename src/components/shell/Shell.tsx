@@ -11,24 +11,25 @@ export function Shell({ children }: { children: ReactNode }) {
   const groupWa = whatsappLink(`Hi! I'd like to place a group order (${site.groupOrderMin}+ tees).`);
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[44px_minmax(0,1fr)_36px] lg:grid-rows-[56px_minmax(0,1fr)]">
-      <header className="sticky top-0 z-30 grid grid-cols-[44px_minmax(0,1fr)_auto] items-center border-b border-line bg-page lg:col-span-3">
-        <div className="h-14 border-r border-line">
+    <div className="min-h-screen lg:grid lg:grid-cols-[44px_minmax(0,1fr)] lg:grid-rows-[80px_minmax(0,1fr)]">
+      <header className="sticky top-0 z-30 grid grid-cols-[44px_minmax(0,1fr)_auto] items-center border-b border-line bg-page lg:col-span-2">
+        <div className="h-20 border-r border-line">
           <MenuButton />
         </div>
-        <div className="flex min-w-0 items-center justify-between gap-4 pl-4 pr-4 lg:pl-10 lg:pr-8">
-          <Link href="/" className="flex shrink-0 items-center" aria-label={`${site.name} home`}>
+        <div className="flex min-w-0 items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr] pl-4 pr-4 lg:pl-10 lg:pr-8">
+          <Link href="/" className="flex shrink-0 items-center justify-self-start" aria-label={`${site.name} home`}>
             <Image
               src="/brand/logo.svg"
               alt={site.name}
-              width={566}
-              height={435}
+              width={309}
+              height={242}
               priority
               unoptimized
-              className="h-11 w-auto"
+              className="h-[66px] w-auto"
             />
           </Link>
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Utility">
+          <p className="label whitespace-nowrap text-accent">Coming soon</p>
+          <nav className="hidden items-center gap-8 justify-self-end md:flex" aria-label="Utility">
             <Link href="/size-guide" className="label text-muted hover:text-ink">
               Size guide
             </Link>
@@ -43,7 +44,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </header>
 
       <aside
-        className="sticky top-14 hidden h-[calc(100vh-3.5rem)] flex-col justify-between border-r border-line lg:flex"
+        className="sticky top-20 hidden h-[calc(100vh-5rem)] flex-col justify-between border-r border-line lg:flex"
         aria-label="Site"
       >
         <nav className="flex flex-col-reverse items-center gap-8 pb-8 pt-10" aria-label="Main">
@@ -75,7 +76,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <footer className="border-t border-line px-5 py-8 lg:px-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <Image src="/brand/logo.svg" alt={site.name} width={566} height={435} unoptimized className="h-16 w-auto" />
+              <Image src="/brand/logo.svg" alt={site.name} width={309} height={242} unoptimized className="h-16 w-auto" />
               <p className="mt-3 text-muted">{site.tagline}. Made to order in India.</p>
             </div>
             <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Policies">
@@ -97,13 +98,6 @@ export function Shell({ children }: { children: ReactNode }) {
             )}
           </div>
         </footer>
-      </div>
-
-      <div
-        className="sticky top-14 hidden h-[calc(100vh-3.5rem)] items-end justify-center border-l border-line pb-8 lg:flex"
-        aria-hidden="true"
-      >
-        <span className="vertical label text-muted">Scroll ›</span>
       </div>
     </div>
   );

@@ -10,7 +10,7 @@ export function ProductGallery({ images }: { images: { src: string; alt: string 
 
   return (
     <div className="flex flex-col">
-      <div className="relative aspect-[4/5] w-full border-b border-line lg:aspect-auto lg:h-[calc(100vh-3.5rem-3rem-96px)] lg:min-h-[480px]">
+      <div className="relative aspect-[4/5] w-full border-b border-line lg:aspect-auto lg:h-[calc(100vh-5rem-3rem-96px)] lg:min-h-[480px]">
         <Image
           src={current.src}
           alt={current.alt}

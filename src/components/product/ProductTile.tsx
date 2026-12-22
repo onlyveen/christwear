@@ -40,8 +40,7 @@ async function LiveStatus({ product }: { product: Product }) {
 
 /**
  * Shop card: the photo full width on top, then name, status and price on
- * white. Type scales with the card's own width (cqw), so it reads the same in
- * one, two or three columns.
+ * white, in the site's small uppercase label style.
  */
 export function ProductTile({ product, priority = false, comingSoon = false }: { product: Product; priority?: boolean; comingSoon?: boolean }) {
   const [front, back] = product.images;
@@ -74,16 +73,16 @@ export function ProductTile({ product, priority = false, comingSoon = false }: {
           />
         )}
       </div>
-      <div className="flex flex-1 flex-col px-[8.5cqw] pb-[8cqw] pt-[7cqw]">
-        <h2 className="text-[clamp(22px,8cqw,48px)] font-semibold leading-[1.12] tracking-[-0.02em] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[0.15em]">
-          {product.name}
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+        <h2 className="text-[13px] font-semibold uppercase leading-snug tracking-[0.08em] group-hover:underline group-hover:underline-offset-4">
+          {product.name.replace(/\.$/, "")}
         </h2>
         {product.nameNative && (
-          <p lang="te" className="mt-[1cqw] text-[clamp(14px,4.5cqw,24px)] font-medium">
+          <p lang="te" className="mt-1 text-[13px] font-medium">
             {product.nameNative}
           </p>
         )}
-        <p className="mt-[2.5cqw] text-[clamp(14px,4cqw,22px)]">
+        <p className="label mt-1.5 text-muted">
           {comingSoon ? (
             "Launching soon"
           ) : (
@@ -92,14 +91,14 @@ export function ProductTile({ product, priority = false, comingSoon = false }: {
             </Suspense>
           )}
         </p>
-        <p className="mt-auto flex flex-wrap items-baseline gap-x-[2.5cqw] pt-[6cqw]">
+        <p className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-4">
           {hasDeal && (
-            <s className="text-[clamp(17px,6.2cqw,34px)] text-[#767676]">
+            <s className="text-[13px] text-muted">
               <span className="sr-only">was </span>
               {formatINR(product.compareAtPaise!)}
             </s>
           )}
-          <span className="text-[clamp(30px,11.5cqw,64px)] leading-none">
+          <span className="text-[15px] font-semibold leading-none">
             {hasDeal && <span className="sr-only">now </span>}
             {formatINR(product.pricePaise)}
           </span>

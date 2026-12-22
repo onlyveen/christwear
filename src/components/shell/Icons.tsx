@@ -10,10 +10,18 @@ export const GridIcon = ({ className }: P) => (
   </svg>
 );
 
-export const BagIcon = ({ className }: P) => (
-  <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
-    <path d="M5 6V4.5a3 3 0 0 1 6 0V6" fill="none" stroke="currentColor" strokeWidth="1.4" />
-    <rect x="3" y="6" width="10" height="8" fill="currentColor" />
+export const CartIcon = ({ className }: P) => (
+  <svg viewBox="0 0 20 20" className={className} aria-hidden="true">
+    <path
+      d="M1.5 2.5h2.6l2.2 10.2h9.4l1.9-7.4H5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <circle cx="7.5" cy="16.5" r="1.5" fill="currentColor" />
+    <circle cx="14.5" cy="16.5" r="1.5" fill="currentColor" />
   </svg>
 );
 

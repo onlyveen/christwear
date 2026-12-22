@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { collections } from "@/data/products";
 import { visibleProducts } from "@/lib/catalog";
@@ -14,10 +15,40 @@ export default async function HomePage() {
 
   return (
     <>
+      {/*
+        Cover. Wider screens: the whole photo, with the headline over its empty left side, scaling with it (cqw).
+        Phones: the photo cropped to the five people, fading to black, with the headline centred over the fade.
+      */}
+      <section aria-label="Cover" className="@container relative border-b border-line bg-black text-white">
+        <div className="relative">
+          <Image
+            src="/site/cover-photo.png"
+            alt={`Five friends wearing ${site.name} tees`}
+            width={2528}
+            height={764}
+            priority
+            className="block aspect-[2/1] h-auto w-full object-cover object-[87%_50%] sm:aspect-auto sm:object-center"
+            sizes="(min-width: 1024px) calc(100vw - 44px), 170vw"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-black sm:hidden" />
+        </div>
+        <div className="relative -mt-[9%] flex flex-col items-center px-5 pb-12 text-center sm:absolute sm:inset-y-0 sm:left-[8%] sm:mt-0 sm:items-start sm:justify-center sm:p-0 sm:text-left">
+          <h2 className="font-script leading-[0.9]">
+            <span className="block text-[11cqw] sm:text-[5.6cqw]">{site.tagline.replace(/Christian$/, "").trim()}</span>
+            <span className="block text-[15cqw] sm:text-[7.6cqw]">Christian.</span>
+          </h2>
+          <a
+            href={comingSoon ? "#interest" : "#shop"}
+            className="mt-8 inline-flex border border-white px-5 py-2.5 text-[15px] hover:bg-white hover:text-black sm:mt-[3.4cqw] sm:px-[1.7cqw] sm:py-[0.9cqw] sm:text-[max(13px,1.35cqw)]"
+          >
+            Show Interest
+          </a>
+        </div>
+      </section>
       <SubHeader title={comingSoon ? "Launching soon" : title} right={<span>{products.length} designs</span>} />
 
       {comingSoon && (
-        <section className="grid gap-8 border-b border-line px-5 py-12 lg:grid-cols-[1fr_minmax(0,420px)] lg:px-10 lg:py-16">
+        <section id="interest" className="grid scroll-mt-20 gap-8 border-b border-line px-5 py-12 lg:grid-cols-[1fr_minmax(0,420px)] lg:px-10 lg:py-16">
           <div>
             <p className="label text-muted">Faith tees · Made to order</p>
             <h2 className="wordmark mt-3 max-w-[16ch] text-5xl leading-[0.95] lg:text-7xl">{site.tagline}.</h2>
@@ -30,7 +61,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section aria-label="Products" className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-5 lg:grid-cols-3 lg:gap-6 lg:p-10 xl:grid-cols-4">
+      <section id="shop" aria-label="Products" className="scroll-mt-20 grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-5 lg:grid-cols-3 lg:gap-6 lg:p-10 xl:grid-cols-4">
         {products.map((p, i) => (
           <ProductTile key={p.id} product={p} priority={i < 4} comingSoon={comingSoon} />
         ))}

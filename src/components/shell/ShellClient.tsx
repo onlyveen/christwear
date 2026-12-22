@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useBag } from "@/components/bag/BagProvider";
-import { BagIcon, GridIcon } from "./Icons";
+import { CartIcon, GridIcon } from "./Icons";
 import { NAV } from "./nav";
 
 export function BagButton() {
@@ -11,11 +11,11 @@ export function BagButton() {
   return (
     <Link
       href="/bag"
-      className="flex h-14 w-14 items-center justify-center bg-ink text-white"
+      className="flex h-20 w-14 items-center justify-center bg-ink text-white"
       aria-label={ready && count > 0 ? `Bag, ${count} item${count === 1 ? "" : "s"}` : "Bag"}
     >
       <span className="relative">
-        <BagIcon className="h-4 w-4" />
+        <CartIcon className="h-5 w-5" />
         {ready && count > 0 && (
           <span className="absolute -right-3 -top-3 flex h-4 min-w-4 items-center justify-center bg-white px-1 text-[10px] font-semibold text-ink">
             {count}
@@ -42,7 +42,7 @@ export function MenuButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-14 w-11 items-center justify-center lg:w-full"
+        className="flex h-20 w-11 items-center justify-center lg:w-full"
         aria-label="Open menu"
         aria-haspopup="dialog"
       >

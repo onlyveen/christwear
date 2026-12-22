@@ -6,7 +6,7 @@
   --color-ink: #111111;
   /* ≥ 4.5:1 on --color-page */
   --color-muted: #5c5c5c;
-  --color-accent: #133cce;
+  --color-accent: #111111;
   --color-brand: #133cce;
   --color-ok: #1f6f43;
   --color-warn: #8a4b00;
@@ -14,6 +14,8 @@
 
   /* Inter everywhere. It has no Telugu letters, so Noto Sans Telugu fills in only those. */
   --font-sans: "Inter Variable", "Noto Sans Telugu", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Handwritten accent paired with Inter: cover headline only. */
+  --font-script: "Grape Nuts", "Segoe Print", cursive;
 }
 
 @layer base {
