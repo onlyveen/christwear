@@ -97,7 +97,7 @@ const rupees = (label: string) =>
 export const productFormSchema = z
   .object({
     name: z.string().trim().min(1, "Name is required").max(60, "Name: 60 characters at most"),
-    nameNative: z.string().trim().max(40, "Telugu name: 40 characters at most"),
+    nameNative: z.string().trim().max(40, "Name in another language: 40 characters at most"),
     slug: z
       .string()
       .trim()

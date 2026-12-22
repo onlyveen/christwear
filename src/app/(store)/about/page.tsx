@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: "Our story" };
 export default function AboutPage() {
   return (
     <ContentPage title="Our story">
-      <p className="wordmark text-3xl leading-tight">Wear the word.</p>
+      <p className="wordmark text-3xl leading-tight">{site.tagline}.</p>
       <p>
-        {site.name} started with a simple idea: the words we hold onto in Telugu and English deserve to be worn
-        with the same care they were written with. Every design is hand-lettered, one word at a time.
+        {site.name} started with a simple idea: faith doesn&apos;t have to be hidden away. It can be bold, joyful and
+        worn every day. Every design carries a word of scripture or a reminder of whose we are.
       </p>
       <h2>Made to order</h2>
       <p>We print in small batches based on pre-orders, so nothing is wasted and every tee is checked before it ships.</p>

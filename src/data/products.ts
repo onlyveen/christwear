@@ -22,7 +22,7 @@ export type Product = {
   code: string; // "CW-001"
   slug: string;
   name: string; // English display name, shown uppercase
-  nameNative?: string; // e.g. the Telugu word
+  nameNative?: string; // optional name in another language, shown under the name
   collection: string;
   pricePaise: number;
   compareAtPaise?: number;

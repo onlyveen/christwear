@@ -20,11 +20,11 @@ export default async function HomePage() {
       {comingSoon && (
         <section className="grid gap-8 border-b border-line px-5 py-12 lg:grid-cols-[1fr_minmax(0,420px)] lg:px-10 lg:py-16">
           <div>
-            <p className="label text-muted">{site.tagline}</p>
-            <h2 className="wordmark mt-3 max-w-[16ch] text-5xl leading-[0.95] lg:text-7xl">Wear the word.</h2>
+            <p className="label text-muted">Faith tees · Made to order</p>
+            <h2 className="wordmark mt-3 max-w-[16ch] text-5xl leading-[0.95] lg:text-7xl">{site.tagline}.</h2>
             <p className="mt-5 max-w-[48ch] text-[15px]">
-              Hand-lettered scripture words on heavyweight cotton, in Telugu and English. The first drop is almost
-              ready. Join the list to get first access and the launch price.
+              Scripture and faith on soft cotton tees, made to be worn every day. The first drop is almost ready. Join
+              the list to get first access and the launch price.
             </p>
           </div>
           <WaitlistForm />

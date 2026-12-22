@@ -4,9 +4,8 @@
 export const site = {
   name: "The Christ Wear",
   domain: "christwearindia.com",
-  tagline: "Christ tees in Telugu & English",
-  description:
-    "Christian t-shirts with hand-lettered scripture words in Telugu and English. Made to order in India.",
+  tagline: "Be a Cool Christian",
+  description: "Be a Cool Christian. Faith tees with scripture and bold, joyful designs. Made to order in India.",
   // Brand blue, sampled from the logo. Used for the logo, social block and accents.
   accent: "#133CCE",
   instagramHandle: "christwearindia",

@@ -48,7 +48,6 @@ export const seedProducts: (Product & { initialStock: Partial<Record<Size, numbe
     code: "CW-003",
     slug: "shepherd-tee",
     name: "Shepherd Tee.",
-    nameNative: "యెహోవా నా కాపరి",
     sizes,
     images: [
       { src: "/products/cw-003-1.jpg", alt: "Black Shepherd tee on a mannequin, with The Lord is my Shepherd in gold beside a shepherd's staff" },
