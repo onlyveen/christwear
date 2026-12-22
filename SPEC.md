@@ -100,7 +100,7 @@ The reference screenshot is **layout inspiration only**. Use our own name, copy,
 
 | Route | Purpose |
 |---|---|
-| `/` | Catalog grid. In `coming_soon` mode it shows the brand statement, a "Launching soon" grid of mockups (not buyable) and a waitlist form |
+| `/` | Catalog grid. In `coming_soon` mode it shows the cover, whose "Show Interest" button opens the waitlist form, and a "Launching soon" grid of mockups (not buyable) |
 | `/p/[slug]` | Product page |
 | `/bag` | Cart |
 | `/checkout` | Customer details, delivery method and pay |

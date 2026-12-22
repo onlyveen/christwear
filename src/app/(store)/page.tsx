@@ -6,7 +6,6 @@ import { instagramLink, site, storeMode, whatsappLink } from "@/config/site";
 import { InterestButton } from "@/components/InterestButton";
 import { FillerTile, ProductTile } from "@/components/product/ProductTile";
 import { SubHeader } from "@/components/shell/Shell";
-import { WaitlistForm } from "@/components/WaitlistForm";
 
 export default async function HomePage() {
   const products = await visibleProducts();
@@ -42,20 +41,6 @@ export default async function HomePage() {
         </div>
       </section>
       <SubHeader title={comingSoon ? "Launching soon" : title} right={<span>{products.length} designs</span>} />
-
-      {comingSoon && (
-        <section className="grid gap-8 border-b border-line px-5 py-12 lg:grid-cols-[1fr_minmax(0,420px)] lg:px-10 lg:py-16">
-          <div>
-            <p className="label text-muted">Faith tees · Made to order</p>
-            <h2 className="wordmark mt-3 max-w-[16ch] text-5xl leading-[0.95] lg:text-7xl">{site.tagline}.</h2>
-            <p className="mt-5 max-w-[48ch] text-[15px]">
-              Scripture and faith on soft cotton tees, made to be worn every day. The first drop is almost ready. Join
-              the list to get first access and the launch price.
-            </p>
-          </div>
-          <WaitlistForm />
-        </section>
-      )}
 
       <section aria-label="Products" className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-5 lg:grid-cols-3 lg:gap-6 lg:p-10 xl:grid-cols-4">
         {products.map((p, i) => (
