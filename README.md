@@ -50,7 +50,7 @@ To run migrations by hand instead: `MIGRATION_DATABASE_URL='<unpooled owner URL>
 1. Complete KYC. Individuals can sign up as an unregistered business with their PAN.
 2. In **Account & Settings → API keys**, create test keys first, then live keys.
 3. In **Webhooks**, add:
-   - URL: `https://christwearindia.com/api/webhooks/razorpay`
+   - URL: `https://thechristwear.com/api/webhooks/razorpay`
    - Events: `order.paid` and `payment.captured`
    - A secret: use it as `RAZORPAY_WEBHOOK_SECRET`.
 4. Razorpay reviews your website. Deploy in `coming_soon` mode first; the policy pages it checks are already there: `/terms`, `/privacy`, `/shipping`, `/refunds`, `/contact`.

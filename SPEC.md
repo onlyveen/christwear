@@ -5,7 +5,7 @@
 ## 1. Context
 
 - **What:** A small direct-to-customer store for Christian printed t-shirts (English + Telugu lettering; more languages later).
-- **Brand:** "Christwear" — domain `christwearindia.com`. The name is pending a trademark check, so keep it in one config value and never hard-code it.
+- **Brand:** "Christwear" — domain `thechristwear.com`. The name is pending a trademark check, so keep it in one config value and never hard-code it.
 - **How it sells:** Instagram and WhatsApp send traffic here, and the site's job is to build trust and take payment. Volume is low at first (2–4 designs, ~40 tees per drop), so it runs mostly as pre-orders.
 - **Payments:** Prepaid only, via Razorpay. **No COD in v1.**
 - **Owner:** one person, part-time. Anything manual must be quick to do from a phone.
@@ -30,7 +30,7 @@ RAZORPAY_KEY_SECRET
 RAZORPAY_WEBHOOK_SECRET
 DATABASE_URL
 RESEND_API_KEY
-EMAIL_FROM                    # e.g. orders@christwearindia.com
+EMAIL_FROM                    # e.g. orders@thechristwear.com
 OWNER_EMAIL
 ADMIN_PASSWORD
 WHATSAPP_NUMBER               # with country code, digits only

@@ -3,7 +3,7 @@
 
 export const site = {
   name: "The Christ Wear",
-  domain: "christwearindia.com",
+  domain: "thechristwear.com",
   tagline: "Be a Cool Christian",
   description: "Be a Cool Christian. Faith tees with scripture and bold, joyful designs. Made to order in India.",
   // Accent for the social block and highlights: black, to match the ink buttons. (The logo keeps its own blue.)
@@ -19,10 +19,10 @@ export const site = {
   maxQtyPerOrder: 20,
   groupOrderMin: 20,
   // Contact shown on /contact (TODO(owner): fill in).
-  supportEmail: "hello@christwearindia.com",
+  supportEmail: "hello@thechristwear.com",
   grievanceOfficer: {
     name: "TODO(owner): full name",
-    email: "grievance@christwearindia.com",
+    email: "grievance@thechristwear.com",
   },
 } as const;
 
