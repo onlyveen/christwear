@@ -3,6 +3,7 @@ import Link from "next/link";
 import { collections } from "@/data/products";
 import { visibleProducts } from "@/lib/catalog";
 import { instagramLink, site, storeMode, whatsappLink } from "@/config/site";
+import { InterestButton } from "@/components/InterestButton";
 import { FillerTile, ProductTile } from "@/components/product/ProductTile";
 import { SubHeader } from "@/components/shell/Shell";
 import { WaitlistForm } from "@/components/WaitlistForm";
@@ -37,18 +38,13 @@ export default async function HomePage() {
             <span className="block text-[11cqw] sm:text-[5.6cqw]">{site.tagline.replace(/Christian$/, "").trim()}</span>
             <span className="block text-[15cqw] sm:text-[7.6cqw]">Christian.</span>
           </h2>
-          <a
-            href={comingSoon ? "#interest" : "#shop"}
-            className="mt-8 inline-flex border border-white px-5 py-2.5 text-[15px] hover:bg-white hover:text-black sm:mt-[3.4cqw] sm:px-[1.7cqw] sm:py-[0.9cqw] sm:text-[max(13px,1.35cqw)]"
-          >
-            Show Interest
-          </a>
+          <InterestButton className="mt-8 inline-flex border border-white px-5 py-2.5 text-[15px] hover:bg-white hover:text-black sm:mt-[3.4cqw] sm:px-[1.7cqw] sm:py-[0.9cqw] sm:text-[max(13px,1.35cqw)]" />
         </div>
       </section>
       <SubHeader title={comingSoon ? "Launching soon" : title} right={<span>{products.length} designs</span>} />
 
       {comingSoon && (
-        <section id="interest" className="grid scroll-mt-20 gap-8 border-b border-line px-5 py-12 lg:grid-cols-[1fr_minmax(0,420px)] lg:px-10 lg:py-16">
+        <section className="grid gap-8 border-b border-line px-5 py-12 lg:grid-cols-[1fr_minmax(0,420px)] lg:px-10 lg:py-16">
           <div>
             <p className="label text-muted">Faith tees · Made to order</p>
             <h2 className="wordmark mt-3 max-w-[16ch] text-5xl leading-[0.95] lg:text-7xl">{site.tagline}.</h2>
@@ -61,7 +57,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section id="shop" aria-label="Products" className="scroll-mt-20 grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-5 lg:grid-cols-3 lg:gap-6 lg:p-10 xl:grid-cols-4">
+      <section aria-label="Products" className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-5 lg:grid-cols-3 lg:gap-6 lg:p-10 xl:grid-cols-4">
         {products.map((p, i) => (
           <ProductTile key={p.id} product={p} priority={i < 4} comingSoon={comingSoon} />
         ))}
