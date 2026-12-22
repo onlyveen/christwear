@@ -48,18 +48,23 @@ describe("catalog in the database", () => {
     db = await testDb(); // migrations + starter designs + stock rows
   });
 
-  it("seeds the starter designs once and never again", async () => {
-    expect((await listAllProducts(db)).map((p) => p.id)).toEqual(["cw-001", "cw-002"]);
+  it("has the four launch designs with stock, and seeding never adds them twice", async () => {
+    expect((await listAllProducts(db)).map((p) => p.slug)).toEqual([
+      "signature-tee",
+      "seek-him-first-tee",
+      "shepherd-tee",
+      "god-is-bigger-tee",
+    ]);
     expect(await seedCatalog(db)).toBe(0);
     expect((await seedInventory(db)).skus).toBe(0);
-    expect((await db.select().from(inventory)).length).toBe(10);
+    expect((await db.select().from(inventory)).length).toBe(20);
   });
 
   it("creates a design with the next code, a web address from its name, and zero stock for its sizes", async () => {
     const id = await saveProduct(db, undefined, form());
-    expect(id).toBe("cw-003");
+    expect(id).toBe("cw-005");
     const p = (await getProductById(db, id))!;
-    expect(p).toMatchObject({ code: "CW-003", slug: "faith-tee", pricePaise: 49900, sizes: ["M", "L"], position: 3 });
+    expect(p).toMatchObject({ code: "CW-005", slug: "faith-tee", pricePaise: 49900, sizes: ["M", "L"], position: 3 });
     const stock = await db.select().from(inventory).where(eq(inventory.productId, id));
     expect(stock.map((s) => [s.size, s.onHand]).sort()).toEqual([
       ["L", 0],
@@ -68,9 +73,9 @@ describe("catalog in the database", () => {
   });
 
   it("refuses a web address another design uses", async () => {
-    await expect(saveProduct(db, undefined, form({ slug: "grace-tee" }))).rejects.toThrow(ProductSaveError);
+    await expect(saveProduct(db, undefined, form({ slug: "signature-tee" }))).rejects.toThrow(ProductSaveError);
     // …but a design may keep its own
-    await expect(saveProduct(db, "cw-001", form({ slug: "grace-tee", name: "Grace Tee." }))).resolves.toBe("cw-001");
+    await expect(saveProduct(db, "cw-001", form({ slug: "signature-tee", name: "Signature Tee." }))).resolves.toBe("cw-001");
   });
 
   it("checks prices and sizes in the form", () => {
@@ -100,10 +105,10 @@ describe("catalog in the database", () => {
   it("saves uploaded photos in order and fills in missing descriptions", async () => {
     const a = await storeImage(db, JPEG);
     const b = await storeImage(db, PNG);
-    await saveProduct(db, "cw-001", form({ name: "Grace Tee.", slug: "grace-tee", images: [{ src: b.src, alt: "" }, { src: a.src, alt: "Front" }] }));
+    await saveProduct(db, "cw-001", form({ name: "Signature Tee.", slug: "signature-tee", images: [{ src: b.src, alt: "" }, { src: a.src, alt: "Front" }] }));
     const p = (await getProductById(db, "cw-001"))!;
     expect(p.images).toEqual([
-      { src: b.src, alt: "Grace Tee, photo 1" },
+      { src: b.src, alt: "Signature Tee, photo 1" },
       { src: a.src, alt: "Front" },
     ]);
   });
@@ -115,12 +120,12 @@ describe("catalog in the database", () => {
   });
 
   it("charges the price saved in the admin, and hidden designs can't be bought", async () => {
-    await saveProduct(db, "cw-001", form({ name: "Grace Tee.", slug: "grace-tee", price: "549", sizes: ["S", "M", "L", "XL", "XXL"] }));
+    await saveProduct(db, "cw-001", form({ name: "Signature Tee.", slug: "signature-tee", price: "549", sizes: ["S", "M", "L", "XL", "XXL"] }));
     const { gateway } = fakeGateway();
     const res = await createCheckout(db, gateway, checkoutInput([{ productId: "cw-001", size: "M", qty: 1 }]));
     expect(res.amountPaise).toBe(54900 + 6000);
 
-    await saveProduct(db, "cw-002", form({ name: "Hope Tee.", slug: "hope-tee", status: "hidden" }));
+    await saveProduct(db, "cw-002", form({ name: "Seek Him First Tee.", slug: "seek-him-first-tee", status: "hidden" }));
     await expect(
       createCheckout(db, gateway, checkoutInput([{ productId: "cw-002", size: "M", qty: 1 }])),
     ).rejects.toThrow(CartError);
@@ -130,13 +135,13 @@ describe("catalog in the database", () => {
     const used = await storeImage(db, JPEG);
     const orphan = await storeImage(db, PNG);
     const fresh = await storeImage(db, WEBP);
-    await saveProduct(db, "cw-001", form({ name: "Grace Tee.", slug: "grace-tee", images: [{ src: used.src, alt: "x" }] }));
+    await saveProduct(db, "cw-001", form({ name: "Signature Tee.", slug: "signature-tee", images: [{ src: used.src, alt: "x" }] }));
     const old = new Date(Date.now() - 2 * 24 * 3600_000);
     for (const id of [used.id, orphan.id]) await db.update(images).set({ createdAt: old }).where(eq(images.id, id));
 
     expect(await deleteOrphanImages(db)).toBe(1);
     const left = (await db.select({ id: images.id }).from(images)).map((r) => r.id).sort();
     expect(left).toEqual([used.id, fresh.id].sort());
-    expect((await db.select().from(products)).length).toBe(2);
+    expect((await db.select().from(products)).length).toBe(4);
   });
 });
