@@ -5,6 +5,7 @@ import { isSvg, skuFor, type Product } from "@/data/products";
 import { formatINR } from "@/lib/money";
 import { getStockMap } from "@/lib/store-data";
 
+/** Price with the original struck through after it (product page). */
 export function Price({ product, className = "" }: { product: Product; className?: string }) {
   return (
     <span className={className}>
@@ -21,85 +22,97 @@ export function Price({ product, className = "" }: { product: Product; className
   );
 }
 
-function staticTag(product: Product) {
+function staticStatus(product: Product) {
   if (product.status === "sold_out") return "Sold out";
   if (product.status === "preorder") return product.shipsBy ? `Pre-order · ships by ${product.shipsBy}` : "Pre-order";
-  return null;
+  return "In stock";
 }
 
-async function LiveTag({ product }: { product: Product }) {
+async function LiveStatus({ product }: { product: Product }) {
   const stock = await getStockMap();
-  const base = staticTag(product);
-  if (!stock || product.status === "sold_out") return base ? <>{base}</> : null;
+  const base = staticStatus(product);
+  if (!stock || product.status === "sold_out") return <>{base}</>;
   const left = product.sizes.reduce((n, s) => n + (stock.get(skuFor(product.id, s))?.available ?? 0), 0);
   if (left === 0) return <>Sold out</>;
-  if (left <= 10) return <>Only {left} left{base ? ` · ${base}` : ""}</>;
-  return base ? <>{base}</> : null;
+  if (left <= 10) return <>Only {left} left · {base}</>;
+  return <>{base}</>;
 }
 
+/**
+ * Shop card: the photo full width on top, then name, status and price on
+ * white. Type scales with the card's own width (cqw), so it reads the same in
+ * one, two or three columns.
+ */
 export function ProductTile({ product, priority = false, comingSoon = false }: { product: Product; priority?: boolean; comingSoon?: boolean }) {
   const [front, back] = product.images;
-  const inner = (
-    <>
-      <span className="absolute left-5 top-5 z-10 text-[11px] tracking-wide text-ink">{product.code}</span>
-      <div className="absolute bottom-5 left-5 z-10 max-w-[44%]">
-        <h2 className="text-[12px] font-bold uppercase leading-[1.35] tracking-wide">{product.name}</h2>
-        {product.nameNative && (
-          <p lang="te" className="mt-1 font-telugu text-[13px] font-medium">
-            {product.nameNative}
-          </p>
-        )}
-        <p className="mt-3 text-[11px] text-muted">
-          <Price product={product} />
-        </p>
-        <p className="mt-1 text-[11px] text-muted">
-          {comingSoon ? (
-            "Launching soon"
-          ) : (
-            <Suspense fallback={staticTag(product)}>
-              <LiveTag product={product} />
-            </Suspense>
-          )}
-        </p>
-      </div>
-      {front && (
-        <div className="absolute bottom-0 right-[4%] top-[6%] w-[58%]">
+  const hasDeal = product.compareAtPaise !== undefined && product.compareAtPaise > product.pricePaise;
+  return (
+    <Link
+      href={`/p/${product.slug}`}
+      className="group flex flex-col border border-line bg-white font-card text-ink [container-type:inline-size]"
+    >
+      <div className="relative aspect-[1400/1532] overflow-hidden bg-page">
+        {front && (
           <Image
             src={front.src}
             alt={front.alt}
             fill
             priority={priority}
             unoptimized={isSvg(front.src)}
-            sizes="(min-width:1024px) 20vw, (min-width:640px) 30vw, 60vw"
-            className={`object-contain object-bottom transition-opacity duration-300 ${back ? "group-hover:opacity-0" : ""}`}
+            sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw"
+            className={`object-cover transition-opacity duration-300 ${back ? "group-hover:opacity-0" : ""}`}
           />
-          {back && (
-            <Image
-              src={back.src}
-              alt=""
-              fill
-              unoptimized={isSvg(back.src)}
-              sizes="(min-width:1024px) 20vw, (min-width:640px) 30vw, 60vw"
-              className="object-contain object-bottom opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            />
+        )}
+        {back && (
+          <Image
+            src={back.src}
+            alt=""
+            fill
+            unoptimized={isSvg(back.src)}
+            sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw"
+            className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          />
+        )}
+      </div>
+      <div className="flex flex-1 flex-col px-[8.5cqw] pb-[8cqw] pt-[7cqw]">
+        <h2 className="text-[clamp(22px,8cqw,48px)] font-semibold leading-[1.12] tracking-[-0.01em] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[0.15em]">
+          {product.name}
+        </h2>
+        {product.nameNative && (
+          <p lang="te" className="mt-[1cqw] font-telugu text-[clamp(14px,4.5cqw,24px)] font-medium">
+            {product.nameNative}
+          </p>
+        )}
+        <p className="mt-[2.5cqw] text-[clamp(14px,4cqw,22px)]">
+          {comingSoon ? (
+            "Launching soon"
+          ) : (
+            <Suspense fallback={staticStatus(product)}>
+              <LiveStatus product={product} />
+            </Suspense>
           )}
-        </div>
-      )}
-    </>
-  );
-
-  const cls = "group relative block aspect-[5/4] overflow-hidden border-b border-r border-line max-sm:aspect-[6/5]";
-  if (comingSoon) return <div className={cls}>{inner}</div>;
-  return (
-    <Link href={`/p/${product.slug}`} className={cls}>
-      {inner}
+        </p>
+        <p className="mt-auto flex flex-wrap items-baseline gap-x-[2.5cqw] pt-[6cqw]">
+          {hasDeal && (
+            <s className="text-[clamp(17px,6.2cqw,34px)] text-[#767676]">
+              <span className="sr-only">was </span>
+              {formatINR(product.compareAtPaise!)}
+            </s>
+          )}
+          <span className="text-[clamp(30px,11.5cqw,64px)] leading-none">
+            {hasDeal && <span className="sr-only">now </span>}
+            {formatINR(product.pricePaise)}
+          </span>
+        </p>
+      </div>
     </Link>
   );
 }
 
+/** A card-shaped note at the end of the list. */
 export function FillerTile({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative flex aspect-[5/4] flex-col justify-end border-b border-r border-line p-5 max-sm:aspect-auto max-sm:min-h-40">
+    <div className="flex min-h-56 flex-col justify-end border border-line p-6 font-card lg:p-9">
       {children}
     </div>
   );

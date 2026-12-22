@@ -11,7 +11,6 @@ export default async function HomePage() {
   const comingSoon = storeMode() === "coming_soon";
   const title = collections[products[0]?.collection ?? ""]?.title ?? "Shop";
   const groupWa = whatsappLink(`Hi! I'd like to place a group order (${site.groupOrderMin}+ tees).`);
-  const fillers = (3 - (products.length % 3)) % 3;
 
   return (
     <>
@@ -31,35 +30,27 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section aria-label="Products" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-sm:[&>*]:border-r-0 sm:max-lg:[&>*:nth-child(2n)]:border-r-0 lg:[&>*:nth-child(3n)]:border-r-0">
+      <section aria-label="Products" className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-5 lg:grid-cols-3 lg:gap-6 lg:p-10">
         {products.map((p, i) => (
           <ProductTile key={p.id} product={p} priority={i < 3} comingSoon={comingSoon} />
         ))}
-        {Array.from({ length: fillers }).map((_, i) =>
-          i === 0 ? (
-            <FillerTile key="cta">
-              <p className="text-[11px] text-muted">Next drop</p>
-              <p className="mt-2 max-w-[26ch] text-[12px] font-bold uppercase leading-[1.35] tracking-wide">
-                New designs every month.
-              </p>
-              <p className="mt-3 text-[11px] text-muted">
-                <a href={instagramLink()} className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">
-                  Follow on Instagram
+        <FillerTile>
+          <p className="text-[13px] text-muted">Next drop</p>
+          <p className="mt-2 max-w-[18ch] text-[22px] font-semibold leading-tight">New designs every month.</p>
+          <p className="mt-4 text-[13px]">
+            <a href={instagramLink()} className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+              Follow on Instagram
+            </a>
+            {groupWa && (
+              <>
+                {" · "}
+                <a href={groupWa} className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+                  Group orders
                 </a>
-                {groupWa && (
-                  <>
-                    {" · "}
-                    <a href={groupWa} className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">
-                      Group orders
-                    </a>
-                  </>
-                )}
-              </p>
-            </FillerTile>
-          ) : (
-            <div key={`f${i}`} className="hidden border-b border-r border-line lg:block" aria-hidden="true" />
-          ),
-        )}
+              </>
+            )}
+          </p>
+        </FillerTile>
       </section>
 
       {!comingSoon && (
