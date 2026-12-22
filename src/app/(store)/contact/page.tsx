@@ -5,7 +5,7 @@ import { instagramLink, site, whatsappLink } from "@/config/site";
 export const metadata: Metadata = { title: "Contact" };
 
 export default function ContactPage() {
-  const wa = whatsappLink(`Hi ${site.name}!`);
+  const wa = whatsappLink("Hi! I have a question.");
   return (
     <ContentPage title="Contact">
       <p>The fastest way to reach us is WhatsApp. We usually reply within a day.</p>

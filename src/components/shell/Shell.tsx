@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { instagramLink, site, whatsappLink } from "@/config/site";
@@ -6,8 +7,8 @@ import { FOOTER_LINKS, NAV } from "./nav";
 import { BagButton, MenuButton } from "./ShellClient";
 
 export function Shell({ children }: { children: ReactNode }) {
-  const wa = whatsappLink(`Hi ${site.name}! I have a question about an order.`);
-  const groupWa = whatsappLink(`Hi ${site.name}! I'd like to place a group order (${site.groupOrderMin}+ tees).`);
+  const wa = whatsappLink("Hi! I have a question about an order.");
+  const groupWa = whatsappLink(`Hi! I'd like to place a group order (${site.groupOrderMin}+ tees).`);
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[44px_minmax(0,1fr)_36px] lg:grid-rows-[56px_minmax(0,1fr)]">
@@ -16,8 +17,16 @@ export function Shell({ children }: { children: ReactNode }) {
           <MenuButton />
         </div>
         <div className="flex min-w-0 items-center justify-between gap-4 pl-4 pr-4 lg:pl-10 lg:pr-8">
-          <Link href="/" className="wordmark truncate text-[22px] leading-none" aria-label={`${site.name} home`}>
-            {site.name}
+          <Link href="/" className="flex shrink-0 items-center" aria-label={`${site.name} home`}>
+            <Image
+              src="/brand/logo.svg"
+              alt={site.name}
+              width={566}
+              height={435}
+              priority
+              unoptimized
+              className="h-11 w-auto"
+            />
           </Link>
           <nav className="hidden items-center gap-8 md:flex" aria-label="Utility">
             <Link href="/size-guide" className="label text-muted hover:text-ink">
@@ -66,8 +75,8 @@ export function Shell({ children }: { children: ReactNode }) {
         <footer className="border-t border-line px-5 py-8 lg:px-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="wordmark text-lg">{site.name}</p>
-              <p className="mt-1 text-muted">{site.tagline}. Made to order in India.</p>
+              <Image src="/brand/logo.svg" alt={site.name} width={566} height={435} unoptimized className="h-16 w-auto" />
+              <p className="mt-3 text-muted">{site.tagline}. Made to order in India.</p>
             </div>
             <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Policies">
               {FOOTER_LINKS.map((l) => (

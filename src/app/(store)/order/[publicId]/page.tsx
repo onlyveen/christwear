@@ -25,7 +25,7 @@ async function OrderDetails({ params }: { params: Promise<{ publicId: string }> 
   const order = await getOrderByPublicId(getDb(), publicId);
   if (!order) notFound();
 
-  const help = whatsappLink(`Hi ${site.name}! A question about order ${order.number}.`);
+  const help = whatsappLink(`Hi! A question about my order ${order.number}.`);
   const stepIndex = STEPS.findIndex((s) => s.key === order.status);
   const done = (i: number) => stepIndex >= i || order.status === "delivered";
 

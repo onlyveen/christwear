@@ -6,7 +6,8 @@
   --color-ink: #111111;
   /* ≥ 4.5:1 on --color-page */
   --color-muted: #5c5c5c;
-  --color-accent: #c8102e;
+  --color-accent: #133cce;
+  --color-brand: #133cce;
   --color-ok: #1f6f43;
   --color-warn: #8a4b00;
   --color-danger: #b00020;

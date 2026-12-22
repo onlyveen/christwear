@@ -9,7 +9,7 @@ export default function HomePage() {
   const products = visibleProducts();
   const comingSoon = storeMode() === "coming_soon";
   const title = collections[products[0]?.collection ?? ""]?.title ?? "Shop";
-  const groupWa = whatsappLink(`Hi ${site.name}! I'd like to place a group order (${site.groupOrderMin}+ tees).`);
+  const groupWa = whatsappLink(`Hi! I'd like to place a group order (${site.groupOrderMin}+ tees).`);
   const fillers = (3 - (products.length % 3)) % 3;
 
   return (

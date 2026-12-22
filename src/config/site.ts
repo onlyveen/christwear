@@ -2,13 +2,13 @@
 // The brand name is pending a trademark check — change it here only.
 
 export const site = {
-  name: "Christwear",
+  name: "The Christ Wear",
   domain: "christwearindia.com",
   tagline: "Christ tees in Telugu & English",
   description:
     "Christian t-shirts with hand-lettered scripture words in Telugu and English. Made to order in India.",
-  // TODO(owner): pick the brand accent. Used for the social block and key CTAs only.
-  accent: "#C8102E",
+  // Brand blue, sampled from the logo. Used for the logo, social block and accents.
+  accent: "#133CCE",
   instagramHandle: "christwearindia",
   // Flat shipping fee for "Ship to me", in paise (₹60).
   shippingPaise: 6000,

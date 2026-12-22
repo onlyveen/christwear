@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[slug]">) {
   const comingSoon = storeMode() === "coming_soon";
   const collectionTitle = collections[product.collection]?.title ?? "Shop";
   const groupWa = whatsappLink(
-    `Hi ${site.name}! I'd like a group order of ${product.code} ${product.name.replace(/\.$/, "")} (${site.groupOrderMin}+ tees).`,
+    `Hi! I'd like a group order of ${product.code} ${product.name.replace(/\.$/, "")} (${site.groupOrderMin}+ tees).`,
   );
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${site.domain}`;
   const jsonLd = {
