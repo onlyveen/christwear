@@ -5,6 +5,7 @@ import { waitlist } from "@/lib/db/schema";
 import { env } from "@/lib/env";
 import { clientIp, hashIp } from "@/lib/security";
 import { waitlistSchema } from "@/lib/validation";
+import { joinWaitlist } from "@/lib/waitlist";
 
 const MAX_PER_HOUR = 10;
 
@@ -23,10 +24,7 @@ export async function POST(req: Request) {
       .where(and(eq(waitlist.ipHash, ipHash), gt(waitlist.createdAt, new Date(Date.now() - 3600_000))));
     if (Number(n) >= MAX_PER_HOUR) return json({ error: "Too many sign-ups. Please try later." }, 429);
 
-    await db
-      .insert(waitlist)
-      .values({ email: body.email, phone: body.phone ?? null, productInterest: body.productInterest ?? null, ipHash })
-      .onConflictDoNothing();
+    await joinWaitlist(db, { email: body.email, phone: body.phone ?? null, productInterest: body.productInterest ?? null, ipHash });
     // Same reply whether or not the email was already on the list (no enumeration).
     return json({ ok: true });
   } catch (err) {

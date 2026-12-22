@@ -78,6 +78,7 @@ Customers get an order confirmation and a shipped email; you get a new-order ema
 - **Stock:** `/admin/stock` sets how many of each size you'll sell in a drop.
   - Checkouts hold stock for 20 minutes.
   - Abandoned holds free themselves automatically.
+- **Waitlist:** `/admin/waitlist` lists everyone who asked to be told about the launch, with search, WhatsApp links and a CSV download.
 - **Refunds:** issue them in the Razorpay dashboard, then click **Mark refunded**.
 - **Stock issue flag:** shown when a payment arrives after its hold expired and that size was resold meanwhile. The order is still accepted (the customer paid), but check it before printing.
 
