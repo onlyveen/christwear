@@ -2,6 +2,7 @@ import "server-only";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { env } from "@/lib/env";
+import { pgConfig } from "./pg-config";
 import * as schema from "./schema";
 import type { Db } from "./types";
 
@@ -16,13 +17,8 @@ export function getDb(): Db {
   if (globalForDb.__cwDb) return globalForDb.__cwDb;
   const { DATABASE_URL, DATABASE_SSL, DATABASE_POOL_MAX } = env();
 
-  const url = new URL(DATABASE_URL);
-  // Let our explicit `ssl` option decide; strip sslmode so pg doesn't override it.
-  url.searchParams.delete("sslmode");
-
   const pool = new Pool({
-    connectionString: url.toString(),
-    ssl: DATABASE_SSL === "disable" ? false : { rejectUnauthorized: true },
+    ...pgConfig(DATABASE_URL, DATABASE_SSL),
     max: DATABASE_POOL_MAX,
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 5_000,

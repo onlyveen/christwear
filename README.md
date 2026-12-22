@@ -36,16 +36,14 @@ Without Razorpay keys the storefront still works; checkout just reports that pay
 
 ## 2. Production setup
 
-### Database (Neon, Mumbai/Singapore region)
+### Database (Neon via Vercel, Singapore)
 
-1. Create a Neon project. You get an **owner** connection string.
-2. Apply the schema from your machine:
-   ```bash
-   MIGRATION_DATABASE_URL='<owner string>' npm run db:migrate
-   MIGRATION_DATABASE_URL='<owner string>' npm run db:seed
-   ```
-3. Create the app's **least-privilege** role. Run `drizzle/grants.sql` in the Neon SQL editor, after setting a password and your database name.
-4. Use that role's **pooled** connection string (the `-pooler` host) as `DATABASE_URL` in Vercel.
+1. In Vercel, go to **Storage → Create Database → Neon** and pick **Singapore**. Connect it to the project for Production and Preview, and leave the env var prefix empty. Vercel then sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED`.
+2. That's it for the schema. Every **production** deploy runs `scripts/predeploy.mts` before `next build`, which applies migrations and creates stock rows for new products over the unpooled connection. Preview and local builds skip it.
+3. Functions run in `sin1` (see `vercel.json`), next to the database.
+4. Later (recommended): create the least-privilege app role with `drizzle/grants.sql` and point `DATABASE_URL` at it. Keep the owner connection only in `DATABASE_URL_UNPOOLED` / `MIGRATION_DATABASE_URL`, which is used just for migrations.
+
+To run migrations by hand instead: `MIGRATION_DATABASE_URL='<unpooled owner URL>' npm run db:migrate && npm run db:seed`.
 
 ### Razorpay
 
@@ -60,7 +58,7 @@ Without Razorpay keys the storefront still works; checkout just reports that pay
 ### Vercel
 
 1. Import the repo.
-2. Add every variable from `.env.example`. **Leave out `MIGRATION_DATABASE_URL`**, because the app never needs owner rights.
+2. Add the variables from `.env.example` that the Neon integration didn't set: `SESSION_SECRET`, `ADMIN_PASSWORD_HASH`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, the Razorpay keys, `CRON_SECRET` and (optionally) the email settings.
 3. `vercel.json` schedules a daily cleanup of abandoned checkouts. Vercel sends `CRON_SECRET` with it.
 4. **Going live:** set `NEXT_PUBLIC_STORE_MODE=live` and redeploy.
 
