@@ -48,23 +48,30 @@ describe("catalog in the database", () => {
     db = await testDb(); // migrations + starter designs + stock rows
   });
 
-  it("has the four launch designs with stock, and seeding never adds them twice", async () => {
-    expect((await listAllProducts(db)).map((p) => p.slug)).toEqual([
-      "signature-tee",
-      "seek-him-first-tee",
-      "shepherd-tee",
+  it("has the nine designs in shop order with stock, and seeding never adds them twice", async () => {
+    const all = await listAllProducts(db);
+    expect(all.map((p) => p.slug)).toEqual([
       "god-is-bigger-tee",
+      "signature-crop-tee",
+      "signature-tee",
+      "shepherd-crop-tee",
+      "shepherd-tee",
+      "seek-him-first-tee",
+      "seek-him-first-crop-tee",
+      "come-and-see-tee",
+      "come-and-see-crop-tee",
     ]);
+    expect(all.every((p) => p.images[0]?.src.endsWith("-mannequin.jpg"))).toBe(true);
     expect(await seedCatalog(db)).toBe(0);
     expect((await seedInventory(db)).skus).toBe(0);
-    expect((await db.select().from(inventory)).length).toBe(20);
+    expect((await db.select().from(inventory)).length).toBe(45);
   });
 
   it("creates a design with the next code, a web address from its name, and zero stock for its sizes", async () => {
     const id = await saveProduct(db, undefined, form());
-    expect(id).toBe("cw-005");
+    expect(id).toBe("cw-010");
     const p = (await getProductById(db, id))!;
-    expect(p).toMatchObject({ code: "CW-005", slug: "faith-tee", pricePaise: 49900, sizes: ["M", "L"], position: 3 });
+    expect(p).toMatchObject({ code: "CW-010", slug: "faith-tee", pricePaise: 49900, sizes: ["M", "L"], position: 3 });
     const stock = await db.select().from(inventory).where(eq(inventory.productId, id));
     expect(stock.map((s) => [s.size, s.onHand]).sort()).toEqual([
       ["L", 0],
@@ -142,6 +149,6 @@ describe("catalog in the database", () => {
     expect(await deleteOrphanImages(db)).toBe(1);
     const left = (await db.select({ id: images.id }).from(images)).map((r) => r.id).sort();
     expect(left).toEqual([used.id, fresh.id].sort());
-    expect((await db.select().from(products)).length).toBe(4);
+    expect((await db.select().from(products)).length).toBe(9);
   });
 });
